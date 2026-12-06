@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-27 23:45",
-  "git": "23bdbf2",
+  "updated": "2026-12-06 14:28",
+  "git": "ac76c43",
   "suites": {
     "engine": {
       "pass": 229,
@@ -23,11 +23,11 @@
       "skipped": 0
     },
     "smoke": {
-      "pass": 234,
+      "pass": 240,
       "skipped": 0
     },
     "browser": {
-      "pass": 50,
+      "pass": 65,
       "skipped": 0
     },
     "runner_gates": {
@@ -39,7 +39,7 @@
       "skipped": 0
     },
     "smoke_postgres": {
-      "pass": 234,
+      "pass": 240,
       "skipped": 0
     },
     "container": {
@@ -55,7 +55,7 @@
     "reflect ignores attacker's invulnerability/defense"
   ],
   "payload_bytes": 8636,
-  "turn_ms": 0.307,
+  "turn_ms": 0.369,
   "coverage": 92.0,
   "lint_issues": 3
 }

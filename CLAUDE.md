@@ -120,7 +120,7 @@ Ad-hoc audit tools (`pip-audit`, `radon`) go in a scratch folder, never into the
    the tests.py verdict, remaining problems, next task). Then **stop and wait**
    for the go-ahead. No unrequested extra changes. Make minor engineering decisions yourself; ask only for game-design
    preferences, architecture-level choices or irreversible actions.
-2. **One branch per step:** `feature/stepN-<name>` from **`dev`** (Steps 1-45 are merged; `dev` and `main` are
+2. **One branch per step:** `feature/stepN-<name>` from **`dev`** (Steps 1-46 are merged; `dev` and `main` are
    protected by a GitHub ruleset: changes only via a pull request with a green `tests` check -- nobody can push to
    them directly). Commit code + tests + docs + that step's `docs/measurements/*` together, push, add a row to
    `docs/PLAN.md`, open the pull request to `dev`; the user merges it once CI is green.
@@ -211,6 +211,7 @@ relevant) · no new dependencies without reason · no unexplained TODOs · self-
 |---|---|---|
 | (connect) | `auth: {page}` | optional page id, 8-64 of `[A-Za-z0-9_-]`; anything else is ignored |
 | `find-match` | `[id, id, id]` | 3 distinct unlocked character ids |
+| `cancel-search` | (none; ignored) | leaves the queue; answered with `search-cancelled` unless already matched (Step 47) |
 | `queue-skill` | `{charId, skillId, targetPlayerKey, targetIndex}` | `self`/team skills: server picks the target |
 | `cancel-skill` | `{charId}` | own move, own turn only |
 | `commit-turn` | `{paymentList: [ki, ...]}` | must pay queued costs exactly |
@@ -221,6 +222,7 @@ relevant) · no new dependencies without reason · no unexplained TODOs · self-
 | `character-list` | unlocked characters (on connect) |
 | `auth-required` | not logged in |
 | `match-status` | text while searching |
+| `search-cancelled` | (none) -- the search is stopped |
 | `game-start` | `{roomId, role}` -- also sent on reconnect (a reloaded page lands back in its match) |
 | `update-state` | per-player view (`view_for`; `winner`: `p1`/`p2` once over -- never a draw) + `turn_seconds_left` (countdown; `null` once the match is over) + `players[r].connected` |
 | `message` | game event text (counter fired, game over) |
@@ -318,7 +320,9 @@ Host (`request.host_url`): behind a proxy it's the internal address, and clients
   served at `/next/`; the old one stays at `/` until Step 49 switches. New screens go into `web/` only. Every package is
   pinned exactly (package-lock + integrity); a new one needs a reason, a version at least 2 weeks old and 0 vulnerabilities
   (`check_web.py`). Types in `web/src/types/game.ts` mirror `view_for`; event names live only in `web/src/net/socket.ts`.
-  Built files under `/next/assets/` are cached for a year (hashed names); the page itself never.
+  Built files under `/next/assets/` are cached for a year (hashed names); the page itself never. Shared state lives in
+  `web/src/session.tsx` (login, socket, roster, search); screens in `web/src/features/<area>/`; React Router (basename
+  `/next`). Until Step 48 a match found in the new lobby continues at `/` (same tab = same page id = same seat).
 - Old interface: vanilla JS, one file. **Frontend phase (decided 2026-11-20): React + TypeScript + Vite + React Router**,
   styled with custom CSS + design tokens. Do **not** add Tailwind, shadcn/ui, TanStack Query or Zustand unless a
   concrete need appears. Keep the Socket.IO client. Until then: no framework migration, only fixes.

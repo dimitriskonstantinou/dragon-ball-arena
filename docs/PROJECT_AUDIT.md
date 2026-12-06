@@ -337,6 +337,11 @@ badges cover the portrait's top-right, so "click self" only works on part of the
 *Step 20:* the CDN once took >10 s while our own server answered in under a second, failing a browser run. For
 players it means the game can't load at all if that third-party server is slow or down. Fix = self-host (roadmap 3.6).
 
+**DEP-2 — LOW — Supply chain: a new advisory turns the `web` suite red without any change of ours (2026-12-06)** — handled
+GHSA-37g9-w4hg-h9qr (`ws` < 8.23.0, memory exhaustion via automatic pongs) reached socket.io-client's Node-only dependency. The
+browser build doesn't contain `ws` (checked: none of its handshake code in `web/dist`), so players were never exposed. Pinned
+`ws` 8.23.0 via `overrides` in Step 47. Expect this again: `check_web.py` fails on any known advisory, by design.
+
 **DEV-3 — LOW (dev machine) — `tests.py` says "psycopg is not installed" when Windows blocks it (verified, Step 38)**
 On 2026-11-24 an Application Control policy started blocking `psycopg-binary`'s DLL on the dev PC ("DLL load failed"), so
 the PostgreSQL + container suites can't run locally (they run in CI). `tests.py` reports every import error as "not

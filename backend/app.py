@@ -962,6 +962,24 @@ def user_in_active_match(user_id):
                for g in list(GAMES.values()))
 
 
+@socketio.on('cancel-search')
+def handle_cancel_search(data=None):
+    """Takes this connection out of the matchmaking queue (Step 47). Whatever the payload, it's ignored. Once matched,
+    there's nothing to cancel: the game-start already went out (MATCHMAKING_LOCK makes it one or the other)."""
+    try:
+        sid = request.sid
+        with MATCHMAKING_LOCK:
+            if sid in SID_ROOM_MAP:
+                return
+            before = len(MATCHMAKING_QUEUE)
+            MATCHMAKING_QUEUE[:] = [p for p in MATCHMAKING_QUEUE if p['id'] != sid]
+            if len(MATCHMAKING_QUEUE) < before:
+                match_log.info("Search cancelled: %s queue=%d", who(), len(MATCHMAKING_QUEUE))
+        emit('search-cancelled')
+    except Exception as e:
+        report_error(e, 'cancel-search', data)
+
+
 @socketio.on('find-match')
 def handle_find_match(selected_char_ids):
     try:

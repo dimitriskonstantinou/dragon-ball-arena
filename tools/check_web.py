@@ -87,7 +87,7 @@ def main():
     raw = sum(os.path.getsize(f) for f in files)
     packed = sum(len(gzip.compress(open(f, 'rb').read(), 9)) for f in files)
     print(f"  web build: {len(files)} files, {raw / 1024:.1f} KB, {packed / 1024:.1f} KB gzip", flush=True)
-    check("the build stays below 120 KB gzip (React + socket.io-client today: ~82 KB)", packed < 120 * 1024, packed)
+    check("the build stays below 120 KB gzip (React + React Router + socket.io-client + screens: ~98 KB in Step 47)", packed < 120 * 1024, packed)
     index = open(os.path.join(dist, 'index.html'), encoding='utf-8').read()
     check("the page loads its files from /next/assets/ (hashed names: cacheable for a year)",
           re.search(r'src="/next/assets/index-[\w-]+\.js"', index) is not None, index)

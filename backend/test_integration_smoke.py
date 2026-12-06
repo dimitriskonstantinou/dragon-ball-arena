@@ -1104,6 +1104,62 @@ else:
     alive1.disconnect()
     alive2.disconnect()
 
+    # --- Step 47: a search couldn't be stopped (only by closing the page). `cancel-search` takes the player out of
+    # the queue; racing an opponent's search, the player ends up either matched or not searching -- never both. ---
+    def events(client):
+        return [e['name'] for e in client.get_received()]
+
+    def surrender_in(client, room_id):
+        client.emit('surrender', {})
+        return room_id not in appmod.GAMES
+
+    _, seeker = new_player('seek1')
+    _, other_seeker = new_player('seek2')
+    seeker.emit('find-match', team_ids)
+    seeker.get_received()
+    seeker.emit('cancel-search')
+    check("cancel-search takes a waiting player out of the queue and says so",
+          appmod.MATCHMAKING_QUEUE == [] and 'search-cancelled' in events(seeker), appmod.MATCHMAKING_QUEUE)
+    other_seeker.emit('find-match', team_ids)
+    check("...so the next searcher isn't matched with them", 'game-start' not in events(other_seeker)
+          and [p['id'] for p in appmod.MATCHMAKING_QUEUE] == [sid_of(other_seeker)], appmod.MATCHMAKING_QUEUE)
+    seeker.emit('cancel-search')
+    check("cancelling when not searching is harmless", 'search-cancelled' in events(seeker)
+          and [p['id'] for p in appmod.MATCHMAKING_QUEUE] == [sid_of(other_seeker)])
+    for payload in ([1, 2], 'x', {'a': 1}):
+        seeker.emit('cancel-search', payload)
+    check("...whatever it sends with it", 'error-msg' not in events(seeker) and len(appmod.MATCHMAKING_QUEUE) == 1)
+    seeker.emit('find-match', team_ids)
+    seeker_events, other_events = events(seeker), events(other_seeker)
+    room = next(iter(appmod.GAMES))
+    seeker.emit('cancel-search')
+    check("cancelling once matched changes nothing (the match goes on)",
+          'game-start' in seeker_events and room in appmod.GAMES and 'search-cancelled' not in events(seeker))
+    surrender_in(seeker, room)
+    other_seeker.get_received()
+    restore = slowed('characters_for_user')
+    outcomes = []
+    try:
+        for _ in range(10):
+            other_seeker.emit('find-match', team_ids)
+            other_seeker.get_received()
+            at_once(lambda: seeker.emit('find-match', team_ids), lambda: other_seeker.emit('cancel-search'))
+            got = events(other_seeker)
+            matched, cancelled = 'game-start' in got, 'search-cancelled' in got
+            outcomes.append((matched, cancelled, list(appmod.GAMES), [p['id'] for p in appmod.MATCHMAKING_QUEUE]))
+            for room in list(appmod.GAMES):
+                surrender_in(seeker, room)
+            seeker.emit('cancel-search')
+            seeker.get_received()
+            other_seeker.get_received()
+    finally:
+        restore()
+    check("cancel racing an opponent's search, 10 rounds: either matched or cancelled, never both or neither",
+          all(m != c and (m == bool(games)) and (c == (queue == [] or queue == [sid_of(seeker)])) for m, c, games, queue in outcomes)
+          and appmod.MATCHMAKING_QUEUE == [] and appmod.GAMES == {}, outcomes)
+    seeker.disconnect()
+    other_seeker.disconnect()
+
     # --- Step 16 regression: no turn timer -- an idle player could hold a match
     # forever, and the opponent's only way out (leaving) recorded THEIR loss. ---
     from contextlib import contextmanager
@@ -1588,6 +1644,7 @@ EXPECTED_LOG_EVENTS = {
     "game connection": "INFO arena.socket: Connected: user=",
     "disconnection": "INFO arena.socket: Disconnected: user=",
     "matchmaking": "INFO arena.match: Searching: user=",
+    "a cancelled search": "INFO arena.match: Search cancelled: user=",
     "a search whose player already left": "INFO arena.match: Search dropped (disconnected): user=",
     "match start with teams + seed": "INFO arena.match: Match started: room=",
     "each committed turn with its moves": "INFO arena.match: Turn: room=",
