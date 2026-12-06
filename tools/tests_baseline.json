@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-06 19:26",
+  "git": "606c740",
+  "suites": {
+    "engine": {
+      "pass": 230,
+      "skipped": 0
+    },
+    "content": {
+      "pass": 59,
+      "skipped": 0
+    },
+    "config": {
+      "pass": 110,
+      "skipped": 0
+    },
+    "rate_limit": {
+      "pass": 10,
+      "skipped": 0
+    },
+    "migrations": {
+      "pass": 17,
+      "skipped": 0
+    },
+    "smoke": {
+      "pass": 239,
+      "skipped": 0
+    },
+    "browser": {
+      "pass": 45,
+      "skipped": 0
+    },
+    "runner_gates": {
+      "pass": 19,
+      "skipped": 0
+    },
+    "postgres": {
+      "pass": 17,
+      "skipped": 0
+    },
+    "smoke_postgres": {
+      "pass": 239,
+      "skipped": 0
+    },
+    "container": {
+      "pass": 36,
+      "skipped": 0
+    },
+    "web": {
+      "pass": 9,
+      "skipped": 0
+    }
+  },
+  "probe_confirmed": [
+    "reflect ignores attacker's invulnerability/defense"
+  ],
+  "payload_bytes": 8636,
+  "turn_ms": 0.36,
+  "coverage": 92.0,
+  "lint_issues": 3
+}
