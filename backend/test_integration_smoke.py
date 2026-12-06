@@ -159,38 +159,52 @@ check("...and a path outside photos/ stays unreachable", flask_client1.get('/pho
 check("images are sent as image/webp (a slim Linux image doesn't know .webp: application/octet-stream)",
       kept.headers.get('Content-Type') == 'image/webp', kept.headers.get('Content-Type'))
 
-# --- Step 46: the new interface (web/, React) is served at /next/ next to the old one, from web/dist. ---
+# --- Step 49: the interface (web/, React) is served at / from web/dist (Steps 46-48: at /next/ next to the old one). ---
 import os as _os
 import tempfile as _tempfile
-real_dist = appmod.WEB_DIST if hasattr(appmod, 'WEB_DIST') else None
+real_dist = appmod.WEB_DIST
 fake_dist = _tempfile.mkdtemp()
 _os.makedirs(_os.path.join(fake_dist, 'assets'))
-open(_os.path.join(fake_dist, 'index.html'), 'w').write('<div id="root"></div><script src="/next/assets/index-Ab12.js"></script>')
+open(_os.path.join(fake_dist, 'index.html'), 'w').write('<div id="root"></div><script src="/assets/index-Ab12.js"></script>')
 open(_os.path.join(fake_dist, 'assets', 'index-Ab12.js'), 'w').write('console.log(1)')
 appmod.WEB_DIST = fake_dist
 try:
-    page = flask_client1.get('/next/')
-    check("/next/ serves the new interface's page, always fresh (it names the current build's files)",
+    page = flask_client1.get('/')
+    check("/ serves the interface's page, always fresh (it names the current build's files)",
           page.status_code == 200 and b'id="root"' in page.data and page.headers.get('Cache-Control') == 'no-cache',
           (page.status_code, page.headers.get('Cache-Control')))
-    script = flask_client1.get('/next/assets/index-Ab12.js')
+    script = flask_client1.get('/assets/index-Ab12.js')
     check("...its built files (hashed names) may be kept for a year",
           script.status_code == 200 and script.headers.get('Cache-Control') == 'public, max-age=31536000, immutable'
           and 'javascript' in (script.headers.get('Content-Type') or ''), (script.status_code, script.headers.get('Cache-Control')))
-    check("...a page address inside the new interface gets the page (its own router decides)",
-          flask_client1.get('/next/lobby').status_code == 200)
-    check("...a missing built file is a 404, not the page", flask_client1.get('/next/assets/nope.js').status_code == 404)
-    leaks = [u for u in ('/next/../app.py', '/next/%2e%2e/app.py', '/next/assets/../../../backend/app.py',
-                         '/next/assets/%2e%2e/index.html') if b'import ' in flask_client1.get(u).data
+    screens = {u: flask_client1.get(u) for u in ('/login', '/register', '/lobby', '/battle')}
+    check("...every screen's address gets the page (a reload on /battle works; its own router decides)",
+          all(r.status_code == 200 and b'id="root"' in r.data for r in screens.values()),
+          {u: r.status_code for u, r in screens.items()})
+    not_pages = {u: flask_client1.get(u).status_code for u in
+                 ('/assets/nope.js', '/app.js', '/favicon.ico', '/vendor/socket.io-4.5.4.min.js', '/api/nope', '/photos/nope.webp')}
+    check("...a missing file or API address is a 404, not the page (the old interface's files are gone)",
+          set(not_pages.values()) == {404}, not_pages)
+    check("...the API and the health check still answer as themselves",
+          flask_client1.get('/api/me').is_json and flask_client1.get('/healthz').get_json() == {'status': 'ok'})
+    moved = {u: (r.status_code, r.headers.get('Location')) for u, r in
+             ((u, flask_client1.get(u)) for u in ('/next', '/next/', '/next/lobby', '/next/battle'))}
+    check("the old /next/ addresses lead to the same screen at / (bookmarks from Steps 46-48)",
+          moved == {'/next': (302, '/'), '/next/': (302, '/'), '/next/lobby': (302, '/lobby'), '/next/battle': (302, '/battle')}, moved)
+    elsewhere = {u: flask_client1.get(u).headers.get('Location') for u in
+                 ('/next//evil.example', '/next/%2F%2Fevil.example', '/next/%5C%5Cevil.example', '/next/https://evil.example',
+                  '/next/assets/index-Ab12.js')}
+    check("...and can never send a visitor to another site", set(elsewhere.values()) == {'/'}, elsewhere)
+    leaks = [u for u in ('/../app.py', '/%2e%2e/app.py', '/assets/../../../backend/app.py', '/assets/%2e%2e/index.html',
+                         '/assets/..%2f..%2fbackend/app.py') if b'import ' in flask_client1.get(u).data
              or flask_client1.get(u).status_code not in (200, 404)]
     check("...nothing outside the build can be reached (other addresses get the page or a 404)", leaks == [], leaks)
     appmod.WEB_DIST = _os.path.join(fake_dist, 'not-built')
-    missing = flask_client1.get('/next/')
-    check("without a build, /next/ says how to make one", missing.status_code == 404 and b'npm run build' in missing.data,
+    missing = flask_client1.get('/')
+    check("without a build, / says how to make one", missing.status_code == 404 and b'npm run build' in missing.data,
           missing.data[:120])
 finally:
     appmod.WEB_DIST = real_dist
-check("the old interface is unchanged at /", flask_client1.get('/').status_code == 200 and b'auth-screen' in flask_client1.get('/').data)
 
 # --- Step 26 regression: image URLs were built from the request's Host header, so
 # behind a proxy they pointed at its internal address (broken images) and any
@@ -379,26 +393,16 @@ other_tab.disconnect() if other_tab.is_connected() else None
 
 # --- Step 21 regression: the page loaded socket.io from a third-party CDN (the game
 # couldn't load while it was slow/down; foreign code with full page access). ---
-import hashlib
-import re
 from importlib.metadata import version as package_version
 
-VENDOR_CLIENT = 'vendor/socket.io-4.5.4.min.js'
-VENDOR_SHA256 = '18a36a927dac54650b18b903f8f8778219e02e13946e581d9b3e1e4995f7435b'  # npm socket.io-client 4.5.4
-page_client = appmod.app.test_client()
-index_html = page_client.get('/').get_data(as_text=True)
-external_scripts = re.findall(r'<script[^>]+src="(https?:)?//', index_html)
-check("the game page loads no scripts from other servers", external_scripts == [], external_scripts)
-served = page_client.get('/' + VENDOR_CLIENT)
-check("the socket.io client is served by our own server as JavaScript",
-      served.status_code == 200 and 'javascript' in served.content_type and f'src="{VENDOR_CLIENT}"' in index_html,
-      (served.status_code, served.content_type))
-check("...and is byte-for-byte the verified npm build (pinned sha256)",
-      hashlib.sha256(served.get_data()).hexdigest() == VENDOR_SHA256)
+# Since Step 49 the socket.io client is part of the interface's build (web/, from npm with integrity hashes; the
+# browser tests fail on any request to another server). It must still speak the server library's protocol.
+import json as _json
+client_version = _json.load(open(_os.path.join(appmod.BASE_DIR, '..', 'web', 'package.json')))['dependencies']['socket.io-client']
 server_major = int(package_version('python-socketio').split('.')[0])
-client_major = int(re.search(r'socket\.io-(\d+)\.', VENDOR_CLIENT).group(1))
-check("the client version is compatible with the server library (JS client 4.x <-> python-socketio 5.x)",
-      (client_major, server_major) == (4, 5), (client_major, server_major))
+client_major = int(client_version.split('.')[0])
+check("the interface's socket.io client is compatible with the server library (JS client 4.x <-> python-socketio 5.x)",
+      (client_major, server_major) == (4, 5), (client_version, server_major))
 
 # --- Step 20 regression: any website could open a logged-in game connection
 # (cors_allowed_origins="*" + cookie auth), and the login cookie had no SameSite. ---

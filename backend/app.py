@@ -1,4 +1,4 @@
-from flask import Flask, g, request, send_from_directory, session, jsonify
+from flask import Flask, abort, g, redirect, request, send_from_directory, session, jsonify
 from flask_migrate import Migrate, stamp, upgrade
 from flask_socketio import SocketIO, emit, join_room, leave_room
 import sqlalchemy as sa
@@ -60,8 +60,7 @@ if settings.trusted_proxies:
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=settings.trusted_proxies, x_proto=settings.trusted_proxies)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-FRONTEND_DIR = os.path.normpath(os.path.join(BASE_DIR, '..', 'frontend'))
-WEB_DIST = os.path.normpath(os.path.join(BASE_DIR, '..', 'web', 'dist'))   # the new interface's build (Step 46)
+WEB_DIST = os.path.normpath(os.path.join(BASE_DIR, '..', 'web', 'dist'))   # the interface's build (web/; Step 49)
 # The slim Linux image has no MIME table entry for .webp: images went out as application/octet-stream.
 mimetypes.add_type('image/webp', '.webp')
 
@@ -576,30 +575,28 @@ def serve_image(filename):
         response.headers['Cache-Control'] = LONG_CACHE
     return response
 
-@app.route('/next/')
-@app.route('/next/<path:path>')
-def serve_new_interface(path=''):
-    """The new interface (web/, React; Step 46), next to the old one until it replaces it. Built files have hashed
-    names and may be cached for a year; every other address gets the page, whose own router decides (later steps)."""
-    index = os.path.join(WEB_DIST, 'index.html')
-    if not os.path.isfile(index):
-        return "The new interface isn't built: cd web && npm ci && npm run build", 404
+@app.route('/')
+@app.route('/<path:path>')
+def serve_interface(path=''):
+    """The interface (web/, React; Step 49). Built files have hashed names and may be cached for a year; every
+    screen address (/login, /lobby, /battle, ...) gets the page, whose own router decides. A missing file or
+    API address is a 404, not the page."""
+    if path == 'next' or path.startswith('next/'):
+        # Steps 46-48 served the interface at /next/: old links and bookmarks land on the same screen. Only a plain
+        # screen name is kept (anything else goes to /), so this can never send a visitor to another site.
+        screen = path[5:]
+        return redirect('/' + screen if re.fullmatch(r'[a-z]{1,20}', screen) else '/', code=302)
+    if not os.path.isfile(os.path.join(WEB_DIST, 'index.html')):
+        return "The interface isn't built: cd web && npm ci && npm run build", 404
     if path.startswith('assets/'):
         response = send_from_directory(WEB_DIST, path)
         response.headers['Cache-Control'] = LONG_CACHE
         return response
+    if path.startswith(('api/', 'photos/', 'socket.io/')) or '.' in path.rsplit('/', 1)[-1]:
+        abort(404)
     response = send_from_directory(WEB_DIST, 'index.html')
     response.headers['Cache-Control'] = 'no-cache'
     return response
-
-
-@app.route('/')
-def serve_frontend_index():
-    return send_from_directory(FRONTEND_DIR, 'index.html')
-
-@app.route('/<path:filename>')
-def serve_frontend_asset(filename):
-    return send_from_directory(FRONTEND_DIR, filename)
 
 
 # --- auth (plain HTTP, not Socket.IO) ---------------------------------------

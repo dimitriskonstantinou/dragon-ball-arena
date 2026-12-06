@@ -253,7 +253,7 @@ Usernames are case-sensitive ("Goku" and "goku" can coexist, which allows impers
 **SEC-6 — LOW — Account enumeration (by reading; timing measured live 2026-11-27).** A wrong password takes ~0.9 s, an unknown name
 ~0.2 s (only known accounts are hashed), which also reveals whether an account exists. Register says "username already taken"/"email already registered"; login only hashes when the user exists (timing).
 
-**SEC-7 — LOW (becomes HIGH with user text) — Frontend builds HTML from strings (measured)**
+**SEC-7 — LOW (becomes HIGH with user text) — Frontend builds HTML from strings (measured)** — ✅ FIXED in Step 49 (the old interface is deleted; the new one renders text through React, 0 `innerHTML` / `dangerouslySetInnerHTML`)
 12 `innerHTML` uses, inline `onclick="...'${id}'..."`. Today only authored content flows through it; the first chat, username display or custom name makes it XSS. Fix in the frontend rewrite (DOM APIs / `textContent`).
 
 **SEC-8 — LOW — socket.io client loaded from a third-party CDN without SRI (by reading).** Self-host it. — ✅ FIXED in Step 21 (vendored npm build, integrity-verified, pinned sha256)
@@ -312,16 +312,16 @@ Full detail in [UI_PLAN.md](UI_PLAN.md). Re-verified on 2026-11-20:
 `update-state` returns before redrawing when `game.winner` is set (app.js ~L167), so the board keeps the pre-finish HP. There's also no "back to lobby"; the player must reload.
 *Seen in the browser tests (2026-11-20):* after a lethal counter-trap, the loser's board still showed the dead character at 5 HP with an enabled skill button next to "YOU LOSE!".
 **FE-3 — MEDIUM — Client affordability math differs from the server's** — ✅ FIXED in the new interface (Step 48: `web/src/game/ki.ts` = the server's rule; 300 + 300 shared cases from `tools/ki_vectors.py`; the old method disagreed in 3 of 300) (`calculateRemainingDice` spends random costs with `pool.shift()`), so a skill can look usable and then be rejected, or the reverse.
-**FE-4 — MEDIUM — Not responsive, not accessible (measured):** 0 media queries, 0 ARIA attributes, click-only `div`s, color-only Ki dice (red/green).
+**FE-4 — MEDIUM — Not responsive, not accessible (measured):** — partly fixed by Step 49 (the new interface: media queries, labels, Ki symbols + colors; Lighthouse accessibility login 100, lobby 96); the rest is Step 53 0 media queries, 0 ARIA attributes, click-only `div`s, color-only Ki dice (red/green).
 **FE-5 — MEDIUM — Manual dice picking for every "any type" cost**, every turn (~11 clicks per typical turn).
-**FE-6 — LOW — Dead/incorrect code:**
+**FE-6 — LOW — Dead/incorrect code:** — ✅ gone with the old interface (Step 49)
 - `opponent-left` listener (never emitted);
 - `onPaymentDieClick` (undefined);
 - `animation: pulse` with no `@keyframes`;
 - "Earth (P1)/Saiyan (P2)" title;
 - "both players' queued moves resolve" (wrong);
 - `alert()` for a payment mismatch.
-**FE-7 — LOW — One 638-line file, string-built HTML**; see SEC-7.
+**FE-7 — LOW — One 638-line file, string-built HTML**; see SEC-7. — ✅ gone with the old interface (Step 49)
 
 *Found by the Playwright browser tests (Step 12a, 2026-11-20):*
 **FE-8 — MEDIUM — Spirit Ball's icon never loaded (verified, ✅ FIXED in Step 12a).** `primed_image` was sent as a

@@ -4,8 +4,8 @@ Dragon Ball Arena is a browser-based, turn-based 3v3 tactics game whose gameplay
 Naruto-Arena, with an original Dragon Ball identity (we don't copy its visuals or assets). Target: a public
 online game, **1v1 PvP only** (no bots), many concurrent matches.
 
-Stack: Python (Flask + Flask-SocketIO + SQLAlchemy; SQLite in dev, PostgreSQL 16 in production -- verified Step 33), vanilla JS frontend with no
-build step.
+Stack: Python (Flask + Flask-SocketIO + SQLAlchemy; SQLite in dev, PostgreSQL 16 in production -- verified Step 33), React + TypeScript
+interface (`web/`, built with Vite into `web/dist`, served by Flask at `/`).
 
 ## Read first
 
@@ -46,9 +46,9 @@ backend/
   logging_setup.py          one log format (text/json, UTC) for app + gunicorn + libraries; safe_database_url, short
   photos/characters|skills/ Art (user-supplied), WebP at display size -- run tools/optimize_images.py after adding art
   game.db                   Local SQLite (gitignored; holds real local accounts)
-frontend/  index.html · app.js (single file) · style.css · vendor/ -- the CURRENT interface at /, replaced in Step 49
-web/       the NEW interface (Step 46+): React + TypeScript + Vite; src/types (server views), src/net (socket + api),
-           src/styles/tokens.css; built into web/dist, served at /next/ (python tools/check_web.py or npm run build)
+web/       the interface: React + TypeScript + Vite; src/types (server views), src/net (socket + api), src/game (Ki,
+           statuses), src/features/<area>, src/styles; built into web/dist, served at / (python tools/check_web.py
+           or npm run build -- the server needs a build to show the game; Step 49 replaced the old frontend/)
 tests.py   ONE command that checks everything + compares with tools/tests_baseline.json (run before/after every change)
 Dockerfile · .dockerignore   production image (python:3.12-slim, gunicorn + gevent, 1 worker, non-root, HEALTHCHECK)
 render.yaml   the free DEV site on Render (Blueprint: server + database; dev branch, after green checks)
@@ -121,7 +121,7 @@ Ad-hoc audit tools (`pip-audit`, `radon`) go in a scratch folder, never into the
    the tests.py verdict, remaining problems, next task). Then **stop and wait**
    for the go-ahead. No unrequested extra changes. Make minor engineering decisions yourself; ask only for game-design
    preferences, architecture-level choices or irreversible actions.
-2. **One branch per step:** `feature/stepN-<name>` from **`dev`** (Steps 1-47 are merged; `dev` and `main` are
+2. **One branch per step:** `feature/stepN-<name>` from **`dev`** (Steps 1-48 are merged; `dev` and `main` are
    protected by a GitHub ruleset: changes only via a pull request with a green `tests` check -- nobody can push to
    them directly). Commit code + tests + docs + that step's `docs/measurements/*` together, push, add a row to
    `docs/PLAN.md`, open the pull request to `dev`; the user merges it once CI is green.
@@ -275,7 +275,7 @@ Host (`request.host_url`): behind a proxy it's the internal address, and clients
 2. Add a Pydantic model in `content_schema.py` (fields exactly as the engine reads them; add it to the `Effect`
    union), run `python content_schema.py`, add it to `test_content_smoke`'s known types, and write a focused unit
    test (normal, blocked/invulnerable, edge cases). `test_content.py` fails if models and engine disagree.
-3. Visible status → `STATUS_META` in `frontend/app.js`. If the client needs data from it, send a display field, not `effects`.
+3. Visible status → `STATUS_META` in `web/src/game/status.ts`. If the client needs data from it, send a display field, not `effects`.
 4. Document in the README effect table.
 
 ### Characters & abilities (`backend/content/`)
@@ -317,29 +317,27 @@ Host (`request.host_url`): behind a proxy it's the internal address, and clients
   disables existing loggers.
 
 ### Frontend
-- **Migration in progress (Direction A, Steps 46-53; plan in MASTER_ROADMAP):** the new interface grows in `web/` and is
-  served at `/next/`; the old one stays at `/` until Step 49 switches. New screens go into `web/` only. Every package is
+- **The interface is `web/` (Direction A, Steps 46-53; plan in MASTER_ROADMAP), served at `/` since Step 49** (the old
+  `/next/...` addresses redirect to the same screen). Every screen address gets the page; `/assets/` holds the build;
+  a missing file or API address is a 404, not the page (`serve_interface` in `app.py`). Every package is
   pinned exactly (package-lock + integrity); a new one needs a reason, a version at least 2 weeks old and 0 vulnerabilities
   (`check_web.py`). Types in `web/src/types/game.ts` mirror `view_for`; event names live only in `web/src/net/socket.ts`.
-  Built files under `/next/assets/` are cached for a year (hashed names); the page itself never. Shared state lives in
-  `web/src/session.tsx` (login, socket, roster, search); screens in `web/src/features/<area>/`; React Router (basename
-  `/next`); the battle is `web/src/features/battle/`. **Never let the connection depend on `useNavigate`** (it changes on every
+  Built files under `/assets/` are cached for a year (hashed names); the page itself never. Shared state lives in
+  `web/src/session.tsx` (login, socket, roster, search); screens in `web/src/features/<area>/`; React Router; the battle is `web/src/features/battle/`. **Never let the connection depend on `useNavigate`** (it changes on every
   page change; use the ref in `session.tsx`). The interface's Ki rules (`web/src/game/ki.ts`) must give the server's answers:
   after changing `can_afford`/`payment_matches_costs` run `python tools/ki_vectors.py` (an engine test fails until you do);
   `npm test` (part of `check_web.py`) checks them.
-- Old interface: vanilla JS, one file. **Frontend phase (decided 2026-11-20): React + TypeScript + Vite + React Router**,
-  styled with custom CSS + design tokens. Do **not** add Tailwind, shadcn/ui, TanStack Query or Zustand unless a
-  concrete need appears. Keep the Socket.IO client. Until then: no framework migration, only fixes.
-- **No third-party requests (Step 21).** Libraries are vendored into `frontend/vendor/` with the version in the file
-  name and their license next to them, taken from the official npm tarball and checked against npm's integrity
-  hash; the smoke test pins the sha256 and the server/client compatibility (JS client 4.x <-> python-socketio 5.x),
-  and the browser tests fail on any request that doesn't go to our own server. To upgrade: same procedure, new
-  versioned file, update the pin. `.gitattributes` marks `frontend/vendor/**` as `-text`: without it, Windows
-  `core.autocrlf` rewrites line endings on checkout and the file no longer matches its verified build.
+- **Stack (decided 2026-11-20): React + TypeScript + Vite + React Router**, styled with custom CSS + design tokens.
+  Do **not** add Tailwind, shadcn/ui, TanStack Query or Zustand unless a concrete need appears. Keep the Socket.IO
+  client. Never build HTML from strings (`dangerouslySetInnerHTML`): React escapes text, which keeps SEC-7 closed.
+- **No third-party requests (Step 21).** Libraries come from npm (exact versions, integrity hashes in the lock
+  file) and are bundled into our own build; `check_web.py` fails on any address of another site in the build, the
+  browser tests on any request that doesn't go to our own server, and the smoke test on a socket.io client that
+  doesn't fit the server library (JS client 4.x <-> python-socketio 5.x, read from `web/package.json`).
 - Browser tests (`test_browser_e2e.py`) drive the UI like a player: only enabled buttons, real dice selection,
-  portrait clicks. Expected console noise is listed and counted in `KNOWN_CONSOLE_NOISE`; anything else fails.
-- The client renders state and sends intents; it is never a source of truth for rules. Its affordability math must
-  match the server's algorithm (FE-3, still open).
+  aiming by clicking portraits; `LateGoodbyeProxy` plays a Render-like network (late goodbyes, `cut()`). Expected console noise is listed and counted in `KNOWN_CONSOLE_NOISE`; anything else fails.
+- The client renders state and sends intents; it is never a source of truth for rules. Its Ki math gives the
+  server's answers (FE-3, fixed in Step 48; shared cases from `tools/ki_vectors.py`).
 - Every action needs feedback, every error a readable message, every visible button must work.
 
 ### Security requirements
@@ -375,7 +373,7 @@ Host (`request.host_url`): behind a proxy it's the internal address, and clients
   names: `[A-Za-z0-9_-]{3,20}`; emails: lower-cased + a basic shape check (no verification yet). The pre-check gives
   the nice message, but the unique indexes decide: `register` catches `IntegrityError` around the whole write and
   answers 409.
-- New user-visible text from users (names, chat) requires the DOM-API frontend first (SEC-7).
+- User-written text (names, chat) is shown only as React text, never as HTML (SEC-7).
 
 ### Performance requirements
 Measure first (`measure.py`, ad-hoc timing; for engine timing compare old/new interleaved and take the minimum of
@@ -423,7 +421,7 @@ raw threads), or it blocks every match. Slow CPU work in a request (password has
 - **Tech stack (2026-11-20):** keep Flask + Flask-SocketIO + the Socket.IO protocol (no FastAPI); Pydantic for
   content (later also socket payload) validation; SQLite dev / PostgreSQL prod + Flask-Migrate; live match state
   in memory, the DB only for durable data (accounts, results, history), never written per turn; Playwright
-  (Python) browser tests now; React + TS + Vite + React Router in the frontend phase.
+  (Python) browser tests; React + TS + Vite + React Router for the interface (live at `/` since Step 49).
 - **Single process, in-memory matches for v1**; Redis only when load tests require it.
 
 ## Environment notes

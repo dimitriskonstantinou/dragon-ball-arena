@@ -22,7 +22,7 @@ export interface Skill {
 }
 
 export interface Status {
-  type: string;                     // stun, silence, dot, hot, protected, ... (see frontend STATUS_META)
+  type: string;                     // stun, silence, dot, hot, protected, ... (labels: src/game/status.ts)
   duration: number;                 // in ticks: 1 turn = 2 ticks
   value?: number;
   tag?: 'harmful' | 'buff';

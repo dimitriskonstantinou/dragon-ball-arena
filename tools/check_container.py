@@ -103,15 +103,16 @@ def main():
 
     print("image contents:", flush=True)
     inside = docker('run', '--rm', IMAGE, 'sh', '-c',
-                    'python --version; whoami; ls -a /app/backend; ls /app/frontend').stdout
+                    'python --version; whoami; ls -a /app/backend; ls /app').stdout
     check("runs Python 3.12 (the production version)", 'Python 3.12.' in inside, inside[:80])
     check("runs as the unprivileged user 'arena', not root", '\narena\n' in inside, inside[:120])
     check("contains no local database, secret key or test files",
           not any(x in inside for x in ('game.db', '.dev_secret_key', 'test_game_engine.py')), inside)
     web = docker('run', '--rm', IMAGE, 'sh', '-c', 'ls /app/web; ls /app/web/dist; which node npm || true').stdout
-    check("contains only the built new interface: no Node.js, no node_modules, no sources",
+    check("contains only the built interface: no Node.js, no node_modules, no sources",
           web.split() == ['dist', 'assets', 'index.html'], web)
-    check("contains the server and the frontend", 'app.py' in inside and 'index.html' in inside)
+    check("contains the server and the interface, and nothing of the old one (frontend/, Step 49)",
+          'app.py' in inside and inside.split()[-2:] == ['backend', 'web'], inside[-200:])
 
     containers, databases = [], []
     try:
@@ -133,13 +134,11 @@ def main():
               f'Server starting: version={version} env=production' in logs, logs[-400:])
         status, _, body = http('http://127.0.0.1:18100/healthz')
         check("/healthz answers 200 {status: ok}", status == 200 and '"ok"' in body, (status, body))
-        check("the game page and the self-hosted socket.io client are served",
-              http('http://127.0.0.1:18100/')[0] == 200
-              and http('http://127.0.0.1:18100/vendor/socket.io-4.5.4.min.js')[0] == 200)
-        status, _, body = http('http://127.0.0.1:18100/next/')
-        script = re.search(r'src="(/next/assets/[^"]+\.js)"', body)
-        check("the new interface is built inside the image and served at /next/ with its files",
-              status == 200 and script and http('http://127.0.0.1:18100' + script.group(1))[0] == 200, (status, body[:200]))
+        status, _, body = http('http://127.0.0.1:18100/')
+        script = re.search(r'src="(/assets/[^"]+\.js)"', body)
+        check("the interface is built inside the image and served at / with its files (and every screen's address)",
+              status == 200 and script and http('http://127.0.0.1:18100' + script.group(1))[0] == 200
+              and http('http://127.0.0.1:18100/battle')[0] == 200, (status, body[:200]))
         check("images are sent as image/webp", http('http://127.0.0.1:18100/photos/characters/Raditz.webp')[1]
               .get('Content-Type') == 'image/webp')
         name = 'Prod' + uuid.uuid4().hex[:6]
@@ -324,18 +323,20 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch()
     page = b.new_page()
+    sockets = []
+    page.on("websocket", lambda ws: sockets.append(ws))
     page.goto(sys.argv[1])
-    page.wait_for_selector("#login-form a", state="visible")
-    page.click("#login-form a")
+    page.get_by_role("link", name="Create one").click()
     name = "ws" + uuid.uuid4().hex[:6]
-    page.fill("#register-username", name); page.fill("#register-email", name + "@x.io")
-    page.fill("#register-password", "secret12")
-    page.click("#register-form .big-btn")
-    page.wait_for_selector("#lobby-screen", state="visible")
-    page.wait_for_function("socket.io.engine && socket.io.engine.transport.name === 'websocket'", timeout=10000)
-    print(page.evaluate("socket.io.engine.transport.name"))
+    page.get_by_label("Username").fill(name); page.get_by_label("Email").fill(name + "@x.io")
+    page.get_by_label("Password").fill("secret12"); page.get_by_label("Password").press("Enter")
+    page.wait_for_selector(".lobby .dot.online")
+    page.wait_for_timeout(1500)   # socket.io starts with long-polling and upgrades within a moment
+    game = [ws for ws in sockets if "/socket.io/" in ws.url and "transport=websocket" in ws.url and not ws.is_closed()]
+    print("websocket" if game else "polling")
     b.close()
 '''
+
 
 if __name__ == '__main__':
     main()

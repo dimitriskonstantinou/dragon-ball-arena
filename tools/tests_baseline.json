@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06 16:47",
-  "git": "d80ce83",
+  "updated": "2026-12-06 19:26",
+  "git": "606c740",
   "suites": {
     "engine": {
       "pass": 230,
@@ -23,11 +23,11 @@
       "skipped": 0
     },
     "smoke": {
-      "pass": 240,
+      "pass": 239,
       "skipped": 0
     },
     "browser": {
-      "pass": 80,
+      "pass": 45,
       "skipped": 0
     },
     "runner_gates": {
@@ -39,11 +39,11 @@
       "skipped": 0
     },
     "smoke_postgres": {
-      "pass": 240,
+      "pass": 239,
       "skipped": 0
     },
     "container": {
-      "pass": 37,
+      "pass": 36,
       "skipped": 0
     },
     "web": {

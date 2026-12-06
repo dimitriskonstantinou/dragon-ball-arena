@@ -2,20 +2,28 @@
 
 A browser-based, turn-based 3v3 tactics game (Naruto-Arena-style) built with
 a Python/Flask/Socket.IO backend, SQLite/SQLAlchemy for accounts and stats,
-and a vanilla JS frontend. Players register an account, pick a team of 3
+and a React + TypeScript interface (`web/`). Players register an account, pick a team of 3
 characters, then take turns spending dice ("Ki") to queue skills before both
 sides' moves resolve simultaneously.
 
 ## Requirements
 
 - Python 3.10+
+- Node.js 24 (npm 11) to build the interface -- or Docker (`python tools/check_web.py` uses a Node 24
+  container when the local Node is older)
 
 ## Setup
 
 ```
 cd backend
 pip install -r requirements.txt
+cd ../web
+npm ci && npm run build      # the interface: web/dist, served by the server at /
 ```
+
+Rebuild the interface after changing anything in `web/` (or run `npm run dev` in `web/` for live reloading on
+http://localhost:5173 while `python app.py` runs). Without a build the server answers
+"The interface isn't built".
 
 `python app.py` creates the database on first start and registers the
 characters from `backend/content/` on every start, so after editing a
@@ -50,7 +58,7 @@ someone on your network at `http://<your-LAN-IP>:5000` (printed in the
 server's startup log).
 
 Register or log in, then in each window: pick exactly 3 characters, click
-**FIND MATCH**. Once both windows have queued, they're paired automatically.
+**Find match**. Once both windows have queued, they're paired automatically.
 Win/loss record and streak show top-right once logged in. There are no draws: everything resolves in
 order (skills in the order you queue them, a skill's effects in their listed order, start-of-turn damage
 in the order it was cast), and the team wiped out first loses -- the match ends at that moment. E.g. a
@@ -104,11 +112,12 @@ backend/
   test_content.py           Content pipeline tests
   test_integration_smoke.py  End-to-end test: HTTP auth + Socket.IO + DB persistence
   test_browser_e2e.py       Real-browser tests (Playwright)
-frontend/
-  index.html              Page structure (auth screen, lobby, game board)
-  style.css                Styling
-  app.js                    Client logic (auth, lobby, board rendering, targeting, payment modal)
-  vendor/                   socket.io client 4.5.4 (+ license), served by our own server -- no third-party requests
+web/                        The interface (React + TypeScript + Vite)
+  src/features/              Screens: auth (login/register), lobby, battle
+  src/session.tsx            Login, game connection, roster, search, match state
+  src/net/                   Socket.IO events (typed) + HTTP API
+  src/game/                  Ki rules (= the server's) and status labels
+  dist/                      The build the server serves at / (npm run build)
 ```
 
 ## Accounts & database
@@ -179,7 +188,7 @@ Any effect can add `"target": "self"` to hit the caster instead of the
 skill's normal target (e.g. damage an enemy while buffing yourself).
 
 A skill can be born locked with `"locked": true, "locked_reason": "shown in the error/tooltip"`
-— `queue_move` rejects it and the frontend greys it out with a 🔒 until
+— `queue_move` rejects it and the interface greys it out with a 🔒 until
 something unlocks it (see the stacking effects below).
 
 **Permanent stacking transformations** (e.g. Kaioken) are a different thing
@@ -204,7 +213,7 @@ effects can update the text when they change the numbers:
   newly computed value every time. `test_content_smoke` rejects `description_template` anywhere else.
 
 Skill icons are optional — if `"image"` is omitted or the file doesn't exist
-yet under `backend/photos/skills/`, the frontend just doesn't render an icon
+yet under `backend/photos/skills/`, the interface just doesn't render an icon
 for that skill (no broken-image placeholder). We deliberately don't
 auto-source anime stills for these; drop your own images in that folder
 under the filename referenced by each skill.
