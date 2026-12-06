@@ -1,9 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import * as api from './net/api';
 import { createSocket, type GameSocket } from './net/socket';
-import type { Character, User } from './types/game';
+import type { Character, GameView, KiType, Role, User } from './types/game';
 
 export type SearchState = { kind: 'idle' } | { kind: 'searching'; since: number } | { kind: 'matched' };
+
+export interface Match {
+  roomId: string;
+  role: Role;
+  state: GameView | null;
+  receivedAt: number;          // when `state` arrived (the countdown runs from turn_seconds_left at that moment)
+  log: { id: number; text: string; kind: 'event' | 'error' }[];
+}
 
 interface Session {
   status: 'checking' | 'logged-out' | 'logged-in';
@@ -12,12 +21,19 @@ interface Session {
   characters: Character[];
   search: SearchState;
   notice: string | null;
+  match: Match | null;
+  lastTeam: string[];
   login: (username: string, password: string) => Promise<string | null>;
   register: (username: string, email: string, password: string) => Promise<string | null>;
   logout: () => Promise<void>;
   findMatch: (team: [string, string, string]) => void;
   cancelSearch: () => void;
   dismissNotice: () => void;
+  queueSkill: (charId: string, skillId: string, targetPlayerKey: Role, targetIndex: number) => void;
+  cancelSkill: (charId: string) => void;
+  commitTurn: (payment: KiType[]) => void;
+  surrender: () => void;
+  leaveMatch: () => void;
 }
 
 const SessionContext = createContext<Session | null>(null);
@@ -28,43 +44,74 @@ export function useSession(): Session {
   return session;
 }
 
-/** Until the new battle screen exists (Step 48), a match is played in the current one: same tab, same page id,
- * so the server hands this page's seat over at once (Step 41). */
-function continueMatchInCurrentInterface() {
-  window.location.assign('/');
-}
+let nextLogId = 1;
+const MAX_LOG = 60;
 
 export function SessionProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [status, setStatus] = useState<Session['status']>('checking');
   const [user, setUser] = useState<User | null>(null);
   const [connected, setConnected] = useState(false);
   const [characters, setCharacters] = useState<Character[]>([]);
   const [search, setSearch] = useState<SearchState>({ kind: 'idle' });
   const [notice, setNotice] = useState<string | null>(null);
+  const [match, setMatch] = useState<Match | null>(null);
+  const [lastTeam, setLastTeam] = useState<string[]>([]);
   const socketRef = useRef<GameSocket | null>(null);
+  const matchRef = useRef<Match | null>(null);
+  matchRef.current = match;
+  const pathRef = useRef(location.pathname);
+  pathRef.current = location.pathname;
+  // useNavigate's function changes with every page change: anything that depends on it would be re-created, and the
+  // game connection with it (that dropped and re-opened the connection on every lobby -> battle move). Use the ref.
+  const navigateRef = useRef(navigate);
+  navigateRef.current = navigate;
+
+  const addLog = useCallback((text: string, kind: 'event' | 'error') => {
+    setMatch((m) => (m ? { ...m, log: [...m.log, { id: nextLogId++, text, kind }].slice(-MAX_LOG) } : m));
+  }, []);
 
   const connect = useCallback(() => {
     socketRef.current?.disconnect();
     const socket = createSocket();
     socket.on('connect', () => setConnected(true));
     socket.on('disconnect', () => setConnected(false));
-    socket.on('character-list', setCharacters);
+    socket.on('character-list', (list) => {
+      setCharacters(list);
+      // The server sends the roster first and, if this account is in a match, game-start right after it (same
+      // handler). A page opened at /battle without a match goes back to the lobby.
+      window.setTimeout(() => {
+        if (!matchRef.current && pathRef.current === '/battle') navigateRef.current('/lobby', { replace: true });
+      }, 800);
+    });
     socket.on('auth-required', () => {
       setStatus('logged-out');
       setUser(null);
     });
     socket.on('search-cancelled', () => setSearch({ kind: 'idle' }));
-    socket.on('game-start', () => {
-      setSearch({ kind: 'matched' });
-      continueMatchInCurrentInterface();
+    socket.on('game-start', ({ roomId, role }) => {
+      setSearch({ kind: 'idle' });
+      setNotice(null);
+      // A reconnect sends game-start again for the same match: keep its log.
+      setMatch((m) => (m && m.roomId === roomId ? { ...m, role } : { roomId, role, state: null, receivedAt: Date.now(), log: [] }));
+      navigateRef.current('/battle');
     });
+    socket.on('update-state', (state) =>
+      setMatch((m) => (m && m.roomId === state.roomId ? { ...m, state, receivedAt: Date.now() } : m)),
+    );
+    socket.on('message', (text) => addLog(text, 'event'));
     socket.on('error-msg', (text) => {
-      setNotice(text);
-      setSearch((s) => (s.kind === 'searching' ? { kind: 'idle' } : s));
+      if (matchRef.current) {
+        addLog(text, 'error');
+      } else {
+        setNotice(text);
+        setSearch((s) => (s.kind === 'searching' ? { kind: 'idle' } : s));
+      }
     });
     socket.connect();
     socketRef.current = socket;
-  }, []);
+  }, [addLog]);
 
   useEffect(() => {
     let cancelled = false;
@@ -99,6 +146,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       characters,
       search,
       notice,
+      match,
+      lastTeam,
       login: async (username, password) => signIn(await api.login(username, password)),
       register: async (username, email, password) => signIn(await api.register(username, email, password)),
       logout: async () => {
@@ -107,17 +156,29 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setUser(null);
         setCharacters([]);
         setSearch({ kind: 'idle' });
+        setMatch(null);
         setStatus('logged-out');
       },
       findMatch: (team) => {
         setNotice(null);
+        setLastTeam(team);
         setSearch({ kind: 'searching', since: Date.now() });
         socketRef.current?.emit('find-match', team);
       },
       cancelSearch: () => socketRef.current?.emit('cancel-search'),
       dismissNotice: () => setNotice(null),
+      queueSkill: (charId, skillId, targetPlayerKey, targetIndex) =>
+        socketRef.current?.emit('queue-skill', { charId, skillId, targetPlayerKey, targetIndex }),
+      cancelSkill: (charId) => socketRef.current?.emit('cancel-skill', { charId }),
+      commitTurn: (payment) => socketRef.current?.emit('commit-turn', { paymentList: payment }),
+      surrender: () => socketRef.current?.emit('surrender'),
+      leaveMatch: () => {
+        setMatch(null);
+        api.currentUser().then((me) => me && setUser(me));   // the result changed the stats
+        navigateRef.current('/lobby');
+      },
     }),
-    [status, user, connected, characters, search, notice, signIn],
+    [status, user, connected, characters, search, notice, match, lastTeam, signIn],
   );
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }

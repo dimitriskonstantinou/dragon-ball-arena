@@ -27,6 +27,7 @@ export interface Status {
   value?: number;
   tag?: 'harmful' | 'buff';
   classes?: string[];
+  chakra_type?: KiType;             // chakra_restrict: the locked type (none = all)
 }
 
 export interface Character {
@@ -49,11 +50,14 @@ export interface PlayerView {
   timeouts?: number;
 }
 
-export interface QueuedMove {
+export interface QueuedMove {           // game_engine.queue_move's entry, as the active player sees it
+  playerId: Role;
   charId: string;
   skillId: string;
-  targetPlayerKey: Role;
+  skillName: string;
+  targetPid: Role;
   targetIndex: number;
+  cost: Skill['cost'];
 }
 
 export interface GameView {

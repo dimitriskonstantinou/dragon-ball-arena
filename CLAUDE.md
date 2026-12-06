@@ -57,6 +57,7 @@ tools/     measure.py (detailed metrics snapshot) · probe_exploits.py (reproduc
            tests_baseline.json (accepted numbers, committed) · test_tests_runner.py (unit tests of tests.py's gates) ·
            check_container.py (builds + proves the production image; `tests.py --container`) ·
            check_web.py (installs, type-checks, builds + checks web/; the `web` suite; local Node >= 24 or Docker node:24) ·
+           ki_vectors.py (the server's Ki answers for the interface's tests, FE-3) ·
            optimize_images.py (makes new art web-ready: WebP, display size; needs Pillow) ·
            run_loadtest.py + loadtest.py (load test: bots vs the production image, 1 CPU / 1 GB; Docker)
 docs/      plans, audit, roadmap, step log, measurements/
@@ -120,7 +121,7 @@ Ad-hoc audit tools (`pip-audit`, `radon`) go in a scratch folder, never into the
    the tests.py verdict, remaining problems, next task). Then **stop and wait**
    for the go-ahead. No unrequested extra changes. Make minor engineering decisions yourself; ask only for game-design
    preferences, architecture-level choices or irreversible actions.
-2. **One branch per step:** `feature/stepN-<name>` from **`dev`** (Steps 1-46 are merged; `dev` and `main` are
+2. **One branch per step:** `feature/stepN-<name>` from **`dev`** (Steps 1-47 are merged; `dev` and `main` are
    protected by a GitHub ruleset: changes only via a pull request with a green `tests` check -- nobody can push to
    them directly). Commit code + tests + docs + that step's `docs/measurements/*` together, push, add a row to
    `docs/PLAN.md`, open the pull request to `dev`; the user merges it once CI is green.
@@ -322,7 +323,10 @@ Host (`request.host_url`): behind a proxy it's the internal address, and clients
   (`check_web.py`). Types in `web/src/types/game.ts` mirror `view_for`; event names live only in `web/src/net/socket.ts`.
   Built files under `/next/assets/` are cached for a year (hashed names); the page itself never. Shared state lives in
   `web/src/session.tsx` (login, socket, roster, search); screens in `web/src/features/<area>/`; React Router (basename
-  `/next`). Until Step 48 a match found in the new lobby continues at `/` (same tab = same page id = same seat).
+  `/next`); the battle is `web/src/features/battle/`. **Never let the connection depend on `useNavigate`** (it changes on every
+  page change; use the ref in `session.tsx`). The interface's Ki rules (`web/src/game/ki.ts`) must give the server's answers:
+  after changing `can_afford`/`payment_matches_costs` run `python tools/ki_vectors.py` (an engine test fails until you do);
+  `npm test` (part of `check_web.py`) checks them.
 - Old interface: vanilla JS, one file. **Frontend phase (decided 2026-11-20): React + TypeScript + Vite + React Router**,
   styled with custom CSS + design tokens. Do **not** add Tailwind, shadcn/ui, TanStack Query or Zustand unless a
   concrete need appears. Keep the Socket.IO client. Until then: no framework migration, only fixes.

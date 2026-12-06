@@ -308,10 +308,10 @@ Root cause: two sources of truth (file + DB). **Fix:** reseed now; in production
 Full detail in [UI_PLAN.md](UI_PLAN.md). Re-verified on 2026-11-20:
 
 **FE-1 — HIGH (UX) — You can't see what the opponent did.** No battle events from the server; HP just changes.
-**FE-2 — MEDIUM — Game over is a dead end and hides the final hit (verified by reading)**
+**FE-2 — MEDIUM — Game over is a dead end and hides the final hit (verified by reading)** — ✅ FIXED in the new interface (Step 48: final board + Back to lobby / Play again)
 `update-state` returns before redrawing when `game.winner` is set (app.js ~L167), so the board keeps the pre-finish HP. There's also no "back to lobby"; the player must reload.
 *Seen in the browser tests (2026-11-20):* after a lethal counter-trap, the loser's board still showed the dead character at 5 HP with an enabled skill button next to "YOU LOSE!".
-**FE-3 — MEDIUM — Client affordability math differs from the server's** (`calculateRemainingDice` spends random costs with `pool.shift()`), so a skill can look usable and then be rejected, or the reverse.
+**FE-3 — MEDIUM — Client affordability math differs from the server's** — ✅ FIXED in the new interface (Step 48: `web/src/game/ki.ts` = the server's rule; 300 + 300 shared cases from `tools/ki_vectors.py`; the old method disagreed in 3 of 300) (`calculateRemainingDice` spends random costs with `pool.shift()`), so a skill can look usable and then be rejected, or the reverse.
 **FE-4 — MEDIUM — Not responsive, not accessible (measured):** 0 media queries, 0 ARIA attributes, click-only `div`s, color-only Ki dice (red/green).
 **FE-5 — MEDIUM — Manual dice picking for every "any type" cost**, every turn (~11 clicks per typical turn).
 **FE-6 — LOW — Dead/incorrect code:**
@@ -326,9 +326,9 @@ Full detail in [UI_PLAN.md](UI_PLAN.md). Re-verified on 2026-11-20:
 *Found by the Playwright browser tests (Step 12a, 2026-11-20):*
 **FE-8 — MEDIUM — Spirit Ball's icon never loaded (verified, ✅ FIXED in Step 12a).** `primed_image` was sent as a
 bare filename (`GET /Yamcha_SpiritBall.png` → 404); `characters_for_user` now converts it like other skill images.
-**FE-9 — LOW — Internal status names shown to players (verified):** "? EXPIRING_DEFENSE", "? PRIMED_MARK" (no
+**FE-9 — LOW — Internal status names shown to players (verified):** — ✅ FIXED in the new interface (Step 48: a label for every status the engine creates) "? EXPIRING_DEFENSE", "? PRIMED_MARK" (no
 `STATUS_META` entries for newer status types).
-**FE-10 — LOW — Self-targeting needs a precise click (verified):** your own card is mostly skill buttons and status
+**FE-10 — LOW — Self-targeting needs a precise click (verified):** — ✅ FIXED in the new interface (Step 48: self and team skills queue with one click; aiming uses a button over the whole portrait) your own card is mostly skill buttons and status
 badges cover the portrait's top-right, so "click self" only works on part of the portrait (UI_PLAN #8).
 **FE-11 — LOW — Normal "logged out" check shows as a browser console error:** `/api/me` answers 401 when logged out.
 **DEV-1 — LOW (dev only) — Werkzeug dev server logs "Invalid frame header" WebSocket errors on reload/logout**

@@ -364,6 +364,7 @@ class LateGoodbyeProxy:
         self.target, self.hold = (target.hostname, target.port), hold
         self.listener = socket.create_server(('127.0.0.1', 0))
         self.url = f'http://127.0.0.1:{self.listener.getsockname()[1]}'
+        self.browser_sides = []
         threading.Thread(target=self._accept, daemon=True).start()
 
     def _accept(self):
@@ -375,6 +376,7 @@ class LateGoodbyeProxy:
             threading.Thread(target=self._serve, args=(client,), daemon=True).start()
 
     def _serve(self, client):
+        self.browser_sides.append(client)
         server = socket.create_connection(self.target)
         threading.Thread(target=self._to_browser, args=(server, client), daemon=True).start()
         held = False
@@ -428,6 +430,15 @@ class LateGoodbyeProxy:
             if frame[0] & 15 == 8:                   # the close frame
                 return
             server.sendall(frame)
+
+    def cut(self):
+        """A network loss: every open connection of the browser breaks at once (the server hears it `hold` s later)."""
+        for side in self.browser_sides:
+            try:
+                side.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+        self.browser_sides = []
 
     def close(self):
         self.listener.close()
@@ -585,31 +596,196 @@ def test_new_login_and_lobby(browser, url):
     ctx.close()
 
 
-def test_match_from_the_new_lobby(browser, url):
-    """Until the new battle screen exists (Step 48), a match found in the new lobby continues in the current one."""
-    errors = []
+def new_battle_pair(browser, url, errors, labels, picks=((0, 1, 2), (0, 1, 2)), first_url=None):
+    """Two players on the NEW interface, registered, matched, both on the battle screen."""
     pages = []
-    for label in ('omicron', 'pi'):
-        ctx, page = next_page(browser, url, errors, label)
+    for k, label in enumerate(labels):
+        ctx, page = next_page(browser, (first_url if k == 0 and first_url else url), errors, label)
         next_register(page, label)
-        for i in (0, 1, 2):
+        for i in picks[k]:
             page.locator('.roster .card').nth(i).click()
         pages.append((ctx, page))
     for _, page in pages:
         page.locator('button.find').click()
     for _, page in pages:
-        page.wait_for_url(url + '/', timeout=15_000)
-        page.wait_for_selector('#game-screen', state='visible')
-        page.wait_for_function("document.querySelectorAll('#my-team .char-card').length === 3")
-    check("both players land in the battle, with their teams", all(p.locator('#lobby-screen').is_hidden() for _, p in pages))
-    active = next(p for _, p in pages if is_my_turn(p))
-    end_turn(active)
-    wait_for_turn_change([p for _, p in pages], active)
-    check("...and the match runs (a turn passes)", not is_my_turn(active))
+        page.wait_for_url('**/next/battle', timeout=15_000)
+        page.wait_for_function("document.querySelectorAll('.my-team .fighter').length === 3 && "
+                               "document.querySelectorAll('.enemy-team .fighter').length === 3")
+    return pages
+
+
+def nb_status(page):
+    return (page.get_by_test_id('status-line').text_content() or '').strip()
+
+
+def nb_my_turn(page):
+    return nb_status(page) == 'Your turn'
+
+
+def nb_over(page):
+    return page.get_by_test_id('end-screen').count() > 0
+
+
+def nb_take_turn(page, attack=True):
+    """Queues one skill per character like a player (damage first), targets with a click, pays, ends the turn."""
+    for k in range(3):
+        if nb_over(page) or not nb_my_turn(page):
+            return
+        fighter = page.locator('.my-team .fighter').nth(k)
+        if fighter.locator('.queued').count() or not attack:
+            continue
+        buttons = fighter.locator('.skill-button:not([disabled])')
+        if buttons.count() == 0:
+            continue
+        damage = fighter.locator('.skill-button:not([disabled])', has_text='Dmg')
+        (damage.first if damage.count() else buttons.first).click()
+        target = page.locator('button.target')
+        if target.count():
+            target.first.click()
+        page.wait_for_timeout(150)
+    if nb_over(page) or not nb_my_turn(page):
+        return
+    before = page.get_by_test_id('status-line').text_content()
+    page.get_by_test_id('end-turn').click()
+    pay = page.locator('dialog.pay[open]')
+    try:
+        pay.wait_for(timeout=1_000)
+        need = int(page.locator('dialog.pay p').nth(1).inner_text().split('(')[1].split('/')[1].split(')')[0])
+        for d in range(need):
+            pay.locator('.die-choice:not(.picked)').first.click()
+        pay.get_by_role('button', name='Pay and end turn').click()
+    except Exception:
+        pass   # no "any type" costs: the turn was committed directly
+    page.wait_for_function("(b) => document.querySelector('[data-testid=status-line]').textContent !== b || "
+                           "!!document.querySelector('[data-testid=end-screen]')", arg=before, timeout=10_000)
+
+
+def test_new_battle_full_match(browser, url):
+    """Step 48: a whole match through the new battle screen, then the end screen and back to the lobby."""
+    errors = []
+    pages = new_battle_pair(browser, url, errors, ('rho', 'sigma'))
+    a, b = pages[0][1], pages[1][1]
+    check("both players see 3 vs 3, whose turn it is, and the countdown",
+          {nb_status(a), nb_status(b)} == {'Your turn', "Opponent's turn"} and 'turn ends in' in a.get_by_test_id('timer').inner_text())
+    first = a if nb_my_turn(a) else b
+    check("on the first turn the player can see why a skill is unavailable (not only on hover)",
+          first.locator('.my-team .reason').count() > 0, first.locator('.my-team .reason').count())
+    turns = 0
+    while not (nb_over(a) and nb_over(b)) and turns < MAX_TURNS:
+        active = a if nb_my_turn(a) else b
+        nb_take_turn(active)
+        turns += 1
+    check(f"a full match is played through the new interface ({turns} turns)", nb_over(a) and nb_over(b), (nb_status(a), nb_status(b)))
+    winner, loser = (a, b) if 'Victory' in a.get_by_test_id('end-screen').inner_text() else (b, a)
+    check("...one sees Victory, the other Defeat", 'Defeat' in loser.get_by_test_id('end-screen').inner_text())
+    check("...and the final hit is on the board: every enemy of the winner is down (FE-2)",
+          winner.locator('.enemy-team .fighter.down').count() == 3, winner.locator('.enemy-team .fighter.down').count())
+    winner.get_by_role('button', name='Back to lobby').click()
+    winner.wait_for_selector('.lobby')
+    check("Back to lobby works and the win is counted", ' 1W ' in winner.locator('.topbar .who').inner_text() + ' ',
+          winner.locator('.topbar .who').inner_text())
+    loser.get_by_role('button', name='Play again').click()
+    loser.wait_for_selector('.searching')
+    check("Play again searches at once with the same team", '1L' in loser.locator('.topbar .who').inner_text())
+    loser.get_by_role('button', name='Cancel').click()
+    unexpected = real_errors(errors)
+    check("no JavaScript errors and nothing loaded from another site", unexpected == [], unexpected)
+    for ctx, _ in pages:
+        ctx.close()
+
+
+def test_new_battle_targets_reload_drop_surrender(browser, url):
+    """Step 48: untargetable enemies, reload and network drop behind a Render-like network, surrender."""
+    errors = []
+    proxy = LateGoodbyeProxy(url, hold=6)
+    pages = new_battle_pair(browser, url, errors, ('tau', 'upsilon'), first_url=proxy.url)
+    a, b = pages[0][1], pages[1][1]
+    a.wait_for_function("socket => true")
+    if not nb_my_turn(a):
+        nb_take_turn(b, attack=False)
+        a.wait_for_function("document.querySelector('[data-testid=status-line]').textContent === 'Your turn'")
+    def wait_turn(page):
+        page.wait_for_function("document.querySelector('[data-testid=status-line]').textContent === 'Your turn'")
+
+    def try_to_aim():
+        """Clicks a's skills until one aims at the enemies; skills queued at once are undone. True if aiming."""
+        for k in range(3):
+            fighter = a.locator('.my-team .fighter').nth(k)
+            n = 0
+            while n < fighter.locator('.skill-button:not([disabled])').count():
+                fighter.locator('.skill-button:not([disabled])').nth(n).click()
+                n += 1
+                # Either aiming starts at once, or (a skill without aiming) it shows as queued once the server answered.
+                a.wait_for_function(f"!!document.querySelector('button.target') || "
+                                    f"!!document.querySelectorAll('.my-team .fighter')[{k}].querySelector('.queued')",
+                                    timeout=5_000)
+                if a.locator('.enemy-team button.target').count():
+                    return True
+                a.keyboard.press('Escape')
+                if fighter.locator('.queued').count():          # a skill without aiming was queued at once: undo it
+                    fighter.locator('.queued button').click()
+                    fighter.locator('.skill-list').wait_for()
+        return False
+
+    # The dice are random: with too few (or the wrong) Ki, a has nothing that aims at an enemy. So both first pass a few
+    # rounds to collect Ki, and if a still can't aim, it is tried again with b's next character's Afterimage.
+    for _ in range(2):
+        nb_take_turn(a, attack=False)
+        wait_turn(b)
+        nb_take_turn(b, attack=False)
+        wait_turn(a)
+    aimed, shielded = False, 0
+    for shielded in range(3):
+        nb_take_turn(a, attack=False)
+        wait_turn(b)
+        b.locator('.my-team .fighter').nth(shielded).locator('.skill-button').last.click()   # its Afterimage (self)
+        b.locator('.my-team .fighter').nth(shielded).locator('.queued').wait_for()
+        nb_take_turn(b, attack=False)
+        wait_turn(a)
+        if shielded == 0:
+            check("the enemy now shows as invulnerable", 'Invulnerable' in a.locator('.enemy-team .fighter').first.inner_text())
+            check("going from the lobby to the battle kept each page's one game connection (nobody 'left' or 'reconnected')",
+                  'RECONNECTED' not in a.locator('.log').inner_text() + b.locator('.log').inner_text())
+        aimed = try_to_aim()
+        if aimed:
+            break
+    enemies = a.locator('.enemy-team .fighter')
+    check(f"aiming at the enemies: the invulnerable one can't be picked, the others can (try {shielded + 1} of 3)",
+          aimed and enemies.nth(shielded).locator('.untargetable').count() == 1
+          and a.locator('.enemy-team button.target').count() >= 1, (aimed, shielded))
+    a.keyboard.press('Escape')
+    check("Esc cancels aiming", a.locator('button.target').count() == 0)
+
+    started = time.time()
+    a.reload()
+    a.wait_for_selector('[data-testid=battle]', timeout=5_000)
+    a.wait_for_function("document.querySelectorAll('.my-team .fighter').length === 3")
+    check("after a reload the player is back on the battle screen before the old goodbye arrives",
+          time.time() - started < proxy.hold and a.url.endswith('/next/battle'), time.time() - started)
+    proxy.cut()
+    a.wait_for_timeout(3000)                            # the page reconnects by itself
+    active = a if nb_my_turn(a) else b
+    before = nb_status(a)
+    nb_take_turn(active, attack=False)
+    check("after a network loss it reconnects and plays on (a turn goes through)", nb_status(a) != before, before)
+    a.wait_for_timeout(proxy.hold * 1000)
+    check("the opponent was never told the player left", 'disconnected' not in b.locator('.battle-top').inner_text())
+
+    a.get_by_role('button', name='Surrender').click()
+    a.get_by_role('button', name='Keep playing').click()
+    check("Keep playing keeps the match going", not nb_over(a))
+    a.get_by_role('button', name='Surrender').click()
+    a.locator('dialog.confirm').get_by_role('button', name='Surrender').click()
+    a.wait_for_selector('[data-testid=end-screen]')
+    b.wait_for_selector('[data-testid=end-screen]')
+    check("surrendering ends the match for both, as a loss for the one who gave up",
+          'Defeat' in a.get_by_test_id('end-screen').inner_text() and 'Victory' in b.get_by_test_id('end-screen').inner_text()
+          and 'SURRENDERED' in b.locator('.log').inner_text())
     unexpected = real_errors(errors)
     check("no JavaScript errors", unexpected == [], unexpected)
     for ctx, _ in pages:
         ctx.close()
+    proxy.close()
 
 
 def test_surrender_with_confirmation(browser, url):
@@ -709,7 +885,7 @@ def test_invulnerable_enemy_is_greyed_out_and_cant_be_picked(browser, url):
 
 TESTS = [test_full_match, test_session_survives_reload_and_logout_works, test_reload_mid_match_returns_to_the_match,
          test_reload_and_network_drop_when_goodbyes_arrive_late, test_new_login_and_lobby,
-         test_match_from_the_new_lobby, test_surrender_with_confirmation, test_invulnerable_enemy_is_greyed_out_and_cant_be_picked]
+         test_new_battle_full_match, test_new_battle_targets_reload_drop_surrender, test_surrender_with_confirmation, test_invulnerable_enemy_is_greyed_out_and_cant_be_picked]
 # Run on a second server with short limits (TURN_SECONDS=2, RECONNECT_SECONDS=3) so they finish quickly.
 FAST_TIMER_TESTS = [test_idle_player_times_out_and_forfeits, test_disconnect_forfeits_to_opponent]
 
