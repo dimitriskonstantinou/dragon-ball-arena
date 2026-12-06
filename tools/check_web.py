@@ -3,8 +3,9 @@ Builds and checks the new interface (web/: React + TypeScript + Vite), Step 46. 
 
     python tools/check_web.py        (python tests.py runs it as the `web` suite)
 
-Uses the local Node.js when it is new enough (Vite needs >= 20.19 / 22.12), otherwise the same build in a
-node:24 Docker container -- so it works on any machine with either. Checks: exact versions from the lock file
+Uses the local Node.js only when it is the same major version as the production image (24, npm 11), otherwise
+the same build in a node:24 Docker container -- so every machine builds with the same npm. (npm 10 reads the
+lock file's `overrides` differently and refuses it: that failed on GitHub's runner in Step 47.) Checks: exact versions from the lock file
 (npm ci), 0 known vulnerabilities, the TypeScript check, the production build, its size, and that the build
 loads nothing from another site. Leaves web/dist for the browser tests and the dev server (/next/).
 Prints PASS/FAIL lines like the other suites; exit code 1 on any failure.
@@ -17,11 +18,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, 'web')
 NODE_IMAGE = 'node:24.11.1-slim'
-MIN_NODE = (22, 12)
+MIN_NODE = (24, 0)     # = NODE_IMAGE's major; see the docstring
 FAILURES = []
 
 
@@ -42,22 +44,55 @@ def local_node():
     return bool(m) and (int(m.group(1)), int(m.group(2))) >= MIN_NODE
 
 
-def npm(args, use_docker):
-    if use_docker:
-        cmd = ['docker', 'run', '--rm', '-v', f'{WEB}:/web', '-w', '/web', NODE_IMAGE, 'npm', *args]
-        env = dict(os.environ, MSYS_NO_PATHCONV='1')
-    else:
-        cmd = [shutil.which('npm') or 'npm', *args]
-        env = os.environ
-    return subprocess.run(cmd, cwd=WEB, capture_output=True, text=True, encoding='utf-8', errors='replace', env=env,
-                          timeout=900, shell=(os.name == 'nt' and not use_docker))
+class Result:
+    def __init__(self, returncode, stdout, stderr=''):
+        self.returncode, self.stdout, self.stderr = returncode, stdout, stderr
+
+
+def npm(args):
+    p = subprocess.run([shutil.which('npm') or 'npm', *args], cwd=WEB, capture_output=True, text=True, encoding='utf-8',
+                       errors='replace', timeout=900, shell=(os.name == 'nt'))
+    return Result(p.returncode, p.stdout, p.stderr)
+
+
+# In the container on a COPY of web/ (without node_modules): its Linux packages must never replace the host's own in
+# the shared folder (that broke the Windows build once). Only dist/ comes back.
+CONTAINER_SCRIPT = (
+    'cp -r /src /w && rm -rf /w/node_modules /w/dist && cd /w && '
+    '{ npm ci --no-fund --no-audit > /out/ci.log 2>&1; echo $? > /out/ci.exit; } ; '
+    'npm audit --json > /out/audit.json 2>/dev/null ; '
+    '{ npm run build > /out/build.log 2>&1; echo $? > /out/build.exit; } ; '
+    'mkdir -p /out/dist && cp -r dist/. /out/dist/ 2>/dev/null ; true')
+
+
+def in_container():
+    """(ci, audit, build) results from one container run; copies the build into web/dist."""
+    out = tempfile.mkdtemp(prefix='dba_web_')
+    run = subprocess.run(['docker', 'run', '--rm', '-v', f'{WEB}:/src:ro', '-v', f'{out}:/out', NODE_IMAGE, 'sh', '-c',
+                          CONTAINER_SCRIPT], capture_output=True, text=True, encoding='utf-8', errors='replace',
+                         timeout=1200, env=dict(os.environ, MSYS_NO_PATHCONV='1'))
+
+    def read(name, default=''):
+        try:
+            return open(os.path.join(out, name), encoding='utf-8', errors='replace').read()
+        except OSError:
+            return default
+    code = lambda name: int(read(name, '1').strip() or 1)
+    results = (Result(code('ci.exit'), read('ci.log'), run.stderr[-400:]), Result(0, read('audit.json')),
+               Result(code('build.exit'), read('build.log')))
+    dist = os.path.join(WEB, 'dist')
+    shutil.rmtree(dist, ignore_errors=True)
+    if os.path.isdir(os.path.join(out, 'dist')):
+        shutil.copytree(os.path.join(out, 'dist'), dist)
+    shutil.rmtree(out, ignore_errors=True)
+    return results
 
 
 def main():
     use_docker = not local_node()
     print(f"web: using {'Docker ' + NODE_IMAGE if use_docker else 'local Node.js'}", flush=True)
     if use_docker and not shutil.which('docker'):
-        print("  FAIL: neither Node.js >= 22.12 nor Docker is available")
+        print("  FAIL: neither Node.js >= 24 nor Docker is available")
         sys.exit(1)
 
     lock = json.load(open(os.path.join(WEB, 'package-lock.json'), encoding='utf-8'))
@@ -68,16 +103,19 @@ def main():
     check("the lock file records an integrity hash for every downloaded package",
           all(p.get('integrity') for name, p in lock['packages'].items() if name and not p.get('link')))
 
-    ci = npm(['ci', '--no-fund', '--no-audit'], use_docker)
+    if use_docker:
+        ci, audit, build = in_container()
+    else:
+        ci = npm(['ci', '--no-fund', '--no-audit'])
+        audit = npm(['audit', '--json'])
+        build = npm(['run', 'build'])
     check("npm ci installs exactly the lock file", ci.returncode == 0, (ci.stdout + ci.stderr)[-400:])
-    audit = npm(['audit', '--json'], use_docker)
     try:
         found = json.loads(audit.stdout)['metadata']['vulnerabilities']
         total = sum(found.values())
     except (ValueError, KeyError):
         found, total = audit.stdout[-200:], -1
     check("npm audit: 0 known vulnerabilities", total == 0, found)
-    build = npm(['run', 'build'], use_docker)
     check("TypeScript check + production build", build.returncode == 0, (build.stdout + build.stderr)[-800:])
     if build.returncode:
         sys.exit(1)
@@ -87,7 +125,7 @@ def main():
     raw = sum(os.path.getsize(f) for f in files)
     packed = sum(len(gzip.compress(open(f, 'rb').read(), 9)) for f in files)
     print(f"  web build: {len(files)} files, {raw / 1024:.1f} KB, {packed / 1024:.1f} KB gzip", flush=True)
-    check("the build stays below 120 KB gzip (React + socket.io-client today: ~82 KB)", packed < 120 * 1024, packed)
+    check("the build stays below 120 KB gzip (React + React Router + socket.io-client + screens: ~98 KB in Step 47)", packed < 120 * 1024, packed)
     index = open(os.path.join(dist, 'index.html'), encoding='utf-8').read()
     check("the page loads its files from /next/assets/ (hashed names: cacheable for a year)",
           re.search(r'src="/next/assets/index-[\w-]+\.js"', index) is not None, index)

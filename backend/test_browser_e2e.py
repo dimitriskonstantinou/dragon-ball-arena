@@ -484,25 +484,132 @@ def test_reload_and_network_drop_when_goodbyes_arrive_late(browser, url):
     proxy.close()
 
 
-def test_new_interface_foundation(browser, url):
-    """Step 46: the new interface (web/, React) at /next/ knows who is logged in and opens the game connection."""
-    errors = []
-    ctx, page, name = new_player(browser, url, errors, 'mu')        # logs in through the current interface
+def next_page(browser, url, errors, label):
+    """A fresh browser profile on the NEW interface (/next/), watched like new_player's."""
+    context = browser.new_context()
+    page = context.new_page()
+    page.set_default_timeout(10_000)
+    page.on('pageerror', lambda e: errors.append(f'{label}: {e}'))
+    page.on('console', lambda m: m.type == 'error' and errors.append(f'{label} console: {m.text}'))
+    page.on('framenavigated', lambda f: f == page.main_frame and errors.append(f'{label} --- navigated ---'))
+    own_host = urlparse(url).netloc
+    page.on('request', lambda r: urlparse(r.url).netloc not in (own_host, '')
+            and errors.append(f'{label} third-party request: {r.url}'))
+    OPEN_PAGES.append((label, page))
     page.goto(url + '/next/')
-    page.wait_for_selector('[data-testid="connection"]')
-    page.wait_for_function("document.querySelector('[data-testid=connection]').innerText.includes('Connected')")
-    text = page.locator('[data-testid="connection"]').inner_text()
-    check("/next/ shows who is logged in and that the game connection is open, with the roster count",
-          name in text and 'characters available' in text and not text.startswith('Connected: 0'), text)
-    check("...over a websocket", page.evaluate("performance.getEntriesByType('resource').some(e => e.name.includes('/socket.io/'))"))
-    other = browser.new_context().new_page()
-    other.goto(url + '/next/')
-    other.wait_for_function("document.querySelector('[data-testid=connection]')?.innerText.includes('Not logged in')")
-    check("logged out, it says so and links to the login", other.locator('a[href="/"]').count() >= 1)
-    other.context.close()
+    return context, page
+
+
+def next_register(page, label):
+    """Registers through the new form, pressing Enter (not clicking)."""
+    page.wait_for_selector('form.auth-form')
+    page.get_by_role('link', name='Create one').click()
+    name = f'{label}_{uuid.uuid4().hex[:6]}'
+    page.get_by_label('Username').fill(name)
+    page.get_by_label('Email').fill(f'{name}@e2e.local')
+    page.get_by_label('Password').fill('e2e-password')
+    page.get_by_label('Password').press('Enter')
+    page.wait_for_selector('.lobby')
+    page.wait_for_function("document.querySelectorAll('.roster .card').length >= 3")
+    page.wait_for_selector('.dot.online')
+    return name
+
+
+def slot_names(page):
+    return [t.strip() for t in page.locator('.slots .slot.filled span').all_inner_texts()]
+
+
+def test_new_login_and_lobby(browser, url):
+    """Step 47: login + lobby in the new interface (web/): forms, team slots, skills, remembered team, cancel."""
+    errors = []
+    ctx, page = next_page(browser, url, errors, 'nu')
+    check("/next/ without a login opens the login form", page.locator('form.auth-form h2').inner_text() == 'Log in')
+    name = next_register(page, 'nu')
+    check("registering with Enter lands in the lobby, showing the player", name in page.locator('.topbar .who').inner_text())
+    page.get_by_role('button', name='Log out').click()
+    page.wait_for_selector('form.auth-form')
+    page.get_by_label('Username').fill(name)
+    page.get_by_label('Password').fill('wrong-password')
+    page.get_by_label('Password').press('Enter')
+    page.wait_for_function("document.querySelector('.form-error').innerText.length > 0")
+    check("a wrong password shows the server's message on the form", 'invalid username or password' in
+          page.locator('.form-error').inner_text(), page.locator('.form-error').inner_text())
+    page.get_by_label('Password').fill('e2e-password')
+    page.get_by_label('Password').press('Enter')
+    page.wait_for_selector('.lobby')
+    check("...and the right one logs in", name in page.locator('.topbar .who').inner_text())
+
+    find = page.locator('button.find')
+    check("Find is disabled until 3 characters are picked", find.is_disabled() and 'Pick 3 more' in find.inner_text())
+    cards = page.locator('.roster .card')
+    for i in (0, 1, 2):
+        cards.nth(i).click()
+    picked = slot_names(page)
+    check("clicking 3 characters fills the 3 team slots in order",
+          picked == [cards.nth(i).locator('span').inner_text().strip() for i in (0, 1, 2)], picked)
+    check("...and shows the last one's skills (name, cost, description)",
+          page.locator('.details h2').inner_text() == picked[2] and page.locator('.details .skill').count() >= 4
+          and page.locator('.details .ki-cost').count() >= 4)
+    cards.nth(3).click()
+    check("a 4th character doesn't fit, but its skills are shown", slot_names(page) == picked
+          and page.locator('.details h2').inner_text() == cards.nth(3).locator('span').inner_text().strip())
+    page.locator('.slots .slot.filled').nth(1).click()
+    check("clicking a slot takes that character out", slot_names(page) == [picked[0], picked[2]], slot_names(page))
+    cards.nth(1).click()
+    kept = slot_names(page)
+    page.reload()
+    page.wait_for_selector('.lobby')
+    page.wait_for_function("document.querySelectorAll('.slots .slot.filled').length === 3")
+    check("the team is remembered after a reload", slot_names(page) == kept, (slot_names(page), kept))
+
+    page.locator('button.find').click()
+    page.wait_for_selector('.searching')
+    page.wait_for_timeout(1200)
+    check("searching shows a running clock and a Cancel button", '0:01' in page.locator('.searching').inner_text()
+          or '0:02' in page.locator('.searching').inner_text(), page.locator('.searching').inner_text())
+    check("...and the team can't change meanwhile", page.locator('.slots .slot.filled').first.is_disabled())
+    page.get_by_role('button', name='Cancel').click()
+    page.wait_for_selector('button.find')
+    check("Cancel stops the search", not page.locator('.searching').is_visible())
+    other_ctx, other, _ = new_player(browser, url, errors, 'xi')        # searching in the current interface
+    find_match(other, [0, 1, 2])
+    other.wait_for_timeout(1500)
+    check("...on the server too: the next searcher isn't matched with them", not other.locator('#game-screen').is_visible())
+    other_ctx.close()
+
+    page.set_viewport_size({'width': 375, 'height': 812})
+    check("on a phone-sized screen nothing is wider than the screen",
+          page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
     unexpected = real_errors(errors)
     check("no JavaScript errors and nothing loaded from another site", unexpected == [], unexpected)
     ctx.close()
+
+
+def test_match_from_the_new_lobby(browser, url):
+    """Until the new battle screen exists (Step 48), a match found in the new lobby continues in the current one."""
+    errors = []
+    pages = []
+    for label in ('omicron', 'pi'):
+        ctx, page = next_page(browser, url, errors, label)
+        next_register(page, label)
+        for i in (0, 1, 2):
+            page.locator('.roster .card').nth(i).click()
+        pages.append((ctx, page))
+    for _, page in pages:
+        page.locator('button.find').click()
+    for _, page in pages:
+        page.wait_for_url(url + '/', timeout=15_000)
+        page.wait_for_selector('#game-screen', state='visible')
+        page.wait_for_function("document.querySelectorAll('#my-team .char-card').length === 3")
+    check("both players land in the battle, with their teams", all(p.locator('#lobby-screen').is_hidden() for _, p in pages))
+    active = next(p for _, p in pages if is_my_turn(p))
+    end_turn(active)
+    wait_for_turn_change([p for _, p in pages], active)
+    check("...and the match runs (a turn passes)", not is_my_turn(active))
+    unexpected = real_errors(errors)
+    check("no JavaScript errors", unexpected == [], unexpected)
+    for ctx, _ in pages:
+        ctx.close()
 
 
 def test_surrender_with_confirmation(browser, url):
@@ -601,7 +708,8 @@ def test_invulnerable_enemy_is_greyed_out_and_cant_be_picked(browser, url):
 
 
 TESTS = [test_full_match, test_session_survives_reload_and_logout_works, test_reload_mid_match_returns_to_the_match,
-         test_reload_and_network_drop_when_goodbyes_arrive_late, test_new_interface_foundation, test_surrender_with_confirmation, test_invulnerable_enemy_is_greyed_out_and_cant_be_picked]
+         test_reload_and_network_drop_when_goodbyes_arrive_late, test_new_login_and_lobby,
+         test_match_from_the_new_lobby, test_surrender_with_confirmation, test_invulnerable_enemy_is_greyed_out_and_cant_be_picked]
 # Run on a second server with short limits (TURN_SECONDS=2, RECONNECT_SECONDS=3) so they finish quickly.
 FAST_TIMER_TESTS = [test_idle_player_times_out_and_forfeits, test_disconnect_forfeits_to_opponent]
 

@@ -189,8 +189,8 @@ one pull request each, in this order (measurements: `docs/measurements/2026-11-2
 **Plan for Direction A (the user's choice, 2026-11-27): the new interface, built next to the old one at `/next/`.**
 | Step | What | Done when |
 |---|---|---|
-| 46 | Foundation: `web/` (React 19 + TypeScript 7 + Vite 8), typed socket layer, built in Docker + `tests.py` (`web` suite), served at `/next/` | ✅ built: builds everywhere, loads with no errors and no outside requests |
-| 47 | Login + lobby in the new interface (forms, team slots, skill preview, remember team) | same features as today + these, browser tests green |
+| 46 | Foundation: `web/` (React 19 + TypeScript 7 + Vite 8), typed socket layer, built in Docker + `tests.py` (`web` suite), served at `/next/` | ✅ done, confirmed live |
+| 47 | Login + lobby in the new interface (forms, team slots, skill preview, remember team) + `cancel-search` on the server | ✅ built: browser tests green; a match found there continues in the current battle screen until 48 |
 | 48 | Battle in the new interface, same features (+ final state on the end screen, back to lobby: FE-2) | a full match incl. reload and network drop |
 | 49 | Switch: `/` serves the new interface, `frontend/` deleted, browser tests ported | all tests on the new interface, live check |
 | 50 | Battle events from the server (2.7) + log + floating numbers | every opponent action visible |

@@ -6,6 +6,7 @@ export interface ServerToClient {
   'character-list': (characters: Character[]) => void;
   'auth-required': () => void;
   'match-status': (text: string) => void;
+  'search-cancelled': () => void;
   'game-start': (start: { roomId: string; role: Role }) => void;
   'update-state': (state: GameView) => void;
   message: (text: string) => void;
@@ -14,6 +15,7 @@ export interface ServerToClient {
 
 export interface ClientToServer {
   'find-match': (characterIds: [string, string, string]) => void;
+  'cancel-search': () => void;
   'queue-skill': (move: { charId: string; skillId: string; targetPlayerKey: Role; targetIndex: number }) => void;
   'cancel-skill': (move: { charId: string }) => void;
   'commit-turn': (payment: { paymentList: string[] }) => void;
