@@ -1580,6 +1580,18 @@ def test_seeded_randomness_makes_a_match_reproducible():
           crashed and json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True))
 
 
+def test_interface_ki_cases_are_current():
+    """web/tests/ki-vectors.json holds the answers of can_afford / payment_matches_costs that the new interface is
+    tested against (FE-3). If the rules change, the file must be regenerated: python tools/ki_vectors.py"""
+    import os, sys
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, os.path.join(root, 'tools'))
+    import ki_vectors
+    stored = open(ki_vectors.OUT, encoding='utf-8').read()
+    check("the interface's Ki test cases match the engine's rules (else: python tools/ki_vectors.py)",
+          stored == ki_vectors.text())
+
+
 TESTS = [v for k, v in list(globals().items()) if k.startswith('test_')]
 
 if __name__ == '__main__':

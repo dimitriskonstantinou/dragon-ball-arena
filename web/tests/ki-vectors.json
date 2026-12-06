@@ -1,0 +1,10209 @@
+{
+ "afford": [
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "martial",
+    "rage",
+    "martial",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "rage",
+    "martial",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy",
+    "energy",
+    "martial",
+    "rage",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "energy",
+    "martial",
+    "spirit",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "rage",
+    "spirit",
+    "martial",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "energy": 2
+    },
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "martial",
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "rage",
+    "energy",
+    "rage",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "energy": 1,
+     "martial": 2
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "rage",
+    "martial",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "martial",
+    "rage",
+    "energy",
+    "rage",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy",
+    "energy",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 1,
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "martial",
+    "spirit",
+    "spirit",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "random": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "energy": 1
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy",
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "martial": 1
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "energy",
+    "martial",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "martial",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 1
+    },
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "martial": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "martial",
+    "energy",
+    "rage",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage",
+    "martial",
+    "energy",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "martial",
+    "rage",
+    "spirit",
+    "spirit",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "energy",
+    "martial",
+    "rage",
+    "spirit",
+    "spirit",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "spirit",
+    "rage",
+    "rage",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2,
+     "martial": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "spirit",
+    "spirit",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "martial",
+    "spirit",
+    "spirit",
+    "energy",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "energy": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 2,
+     "random": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "energy",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "rage",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "energy": 1
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage",
+    "spirit",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    },
+    {
+     "rage": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "martial",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "martial",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "martial": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "energy",
+    "energy",
+    "martial",
+    "martial",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2,
+     "random": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 1,
+     "martial": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "rage",
+    "energy",
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "rage": 1
+    },
+    {
+     "martial": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "martial",
+    "rage",
+    "rage",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "energy": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "spirit",
+    "energy",
+    "spirit",
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 2
+    },
+    {
+     "random": 1
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage",
+    "rage",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy",
+    "martial",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "spirit",
+    "martial",
+    "rage",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "spirit",
+    "rage",
+    "spirit",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "spirit",
+    "energy",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 1
+    },
+    {
+     "rage": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "rage": 2
+    },
+    {
+     "rage": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "martial": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "spirit",
+    "spirit",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "spirit",
+    "spirit",
+    "spirit",
+    "martial",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "martial",
+    "energy",
+    "spirit",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "energy": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "energy",
+    "energy",
+    "rage",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "energy",
+    "martial",
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "rage",
+    "martial",
+    "martial",
+    "energy",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 2
+    },
+    {
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "spirit",
+    "energy",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "random": 1
+    },
+    {
+     "martial": 2,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "spirit",
+    "martial",
+    "rage",
+    "martial",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    },
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "energy",
+    "spirit",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    },
+    {
+     "energy": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 2
+    },
+    {
+     "random": 1
+    },
+    {
+     "rage": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "spirit",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "energy",
+    "rage",
+    "martial",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "spirit",
+    "energy",
+    "spirit",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "energy",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "martial",
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 2
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "energy",
+    "energy",
+    "spirit",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "spirit",
+    "energy",
+    "martial",
+    "energy",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "rage",
+    "spirit",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 2
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "spirit",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "martial",
+    "energy",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "spirit",
+    "spirit",
+    "spirit",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "energy": 2,
+     "martial": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "spirit",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "rage",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    },
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy",
+    "spirit",
+    "spirit",
+    "spirit",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "energy",
+    "spirit",
+    "energy",
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "rage",
+    "energy",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "energy": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "energy",
+    "martial",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy",
+    "martial",
+    "energy",
+    "spirit",
+    "martial",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "rage",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "spirit",
+    "energy",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "energy",
+    "rage",
+    "martial",
+    "martial",
+    "spirit",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 2
+    },
+    {
+     "rage": 1
+    },
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy",
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy",
+    "martial",
+    "rage",
+    "spirit",
+    "martial",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    },
+    {
+     "martial": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "energy",
+    "spirit",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "energy",
+    "energy",
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "energy",
+    "spirit",
+    "spirit",
+    "rage",
+    "rage",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    },
+    {
+     "rage": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "energy",
+    "spirit",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "rage": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "energy",
+    "martial",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "martial",
+    "energy",
+    "spirit",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 1
+    },
+    {
+     "random": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "martial",
+    "energy",
+    "martial",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "energy",
+    "martial",
+    "spirit",
+    "rage",
+    "spirit",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "rage",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "martial",
+    "martial",
+    "energy",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "spirit",
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "martial",
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "spirit",
+    "energy",
+    "spirit",
+    "spirit",
+    "rage",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "rage",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "spirit",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "spirit",
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "energy",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "energy",
+    "energy",
+    "rage",
+    "martial",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "spirit",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "energy",
+    "martial",
+    "rage",
+    "energy",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy",
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "rage",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "energy",
+    "martial",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "energy",
+    "martial",
+    "martial",
+    "energy",
+    "martial",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "energy",
+    "martial",
+    "energy",
+    "spirit",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "martial": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy",
+    "spirit",
+    "energy",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "spirit",
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "martial",
+    "spirit",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "martial",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 1
+    },
+    {
+     "random": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "energy",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy",
+    "energy",
+    "spirit",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 2
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "spirit",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 2
+    },
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "rage",
+    "energy",
+    "martial",
+    "martial",
+    "energy",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 2,
+     "random": 2
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage",
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "martial": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "spirit",
+    "rage",
+    "martial",
+    "spirit",
+    "energy",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "rage",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "rage": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "rage",
+    "rage",
+    "rage",
+    "spirit",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "random": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "rage",
+    "rage",
+    "energy",
+    "energy",
+    "rage",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "martial",
+    "spirit",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 1,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "energy",
+    "energy",
+    "martial",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "energy",
+    "energy",
+    "rage",
+    "energy",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "martial": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "spirit",
+    "energy",
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage",
+    "spirit",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "energy",
+    "energy",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "rage",
+    "martial",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "spirit",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "random": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "martial",
+    "rage",
+    "energy",
+    "rage",
+    "spirit",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "rage",
+    "martial",
+    "rage",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "rage",
+    "martial",
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "martial",
+    "energy",
+    "spirit",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "spirit",
+    "spirit",
+    "martial",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    },
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "energy",
+    "energy",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "spirit": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "rage": 1
+    },
+    {
+     "energy": 2,
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "rage",
+    "spirit",
+    "martial",
+    "martial",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "spirit",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "rage": 1
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "martial": 2,
+     "spirit": 1
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "energy",
+    "martial",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    },
+    {
+     "martial": 2
+    },
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "random": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "energy",
+    "spirit",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "energy",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    },
+    {
+     "random": 1
+    },
+    {
+     "martial": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "rage",
+    "rage",
+    "rage",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "martial": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "rage": 1,
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 1
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "spirit",
+    "energy",
+    "martial",
+    "spirit",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "energy",
+    "energy",
+    "martial",
+    "energy",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "spirit",
+    "martial",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "spirit",
+    "rage",
+    "martial",
+    "rage",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "random": 1,
+     "spirit": 1
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "spirit",
+    "rage",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "martial",
+    "rage",
+    "martial",
+    "martial",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "energy",
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 1
+    },
+    {
+     "random": 2
+    },
+    {
+     "rage": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "energy",
+    "energy",
+    "martial",
+    "rage",
+    "rage",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "rage",
+    "spirit",
+    "rage",
+    "energy",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    },
+    {
+     "energy": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "spirit",
+    "martial",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "rage": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial",
+    "spirit",
+    "energy",
+    "energy",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "energy",
+    "spirit",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "spirit",
+    "spirit",
+    "energy",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 1,
+     "martial": 1
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "spirit",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "rage",
+    "martial",
+    "spirit",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "spirit",
+    "martial",
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy",
+    "spirit",
+    "martial",
+    "spirit",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "martial",
+    "rage",
+    "martial",
+    "spirit",
+    "martial",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    },
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "rage": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "spirit",
+    "rage",
+    "martial",
+    "martial",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    },
+    {
+     "martial": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "martial",
+    "spirit",
+    "rage",
+    "spirit",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "martial",
+    "spirit",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy",
+    "energy",
+    "energy",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "spirit",
+    "spirit",
+    "energy",
+    "rage",
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "spirit",
+    "rage",
+    "spirit",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "martial",
+    "rage",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    },
+    {
+     "martial": 2
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "energy",
+    "spirit",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "spirit",
+    "rage",
+    "energy",
+    "energy",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "energy",
+    "rage",
+    "spirit",
+    "energy",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "energy",
+    "martial",
+    "rage",
+    "energy",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    },
+    {
+     "rage": 1,
+     "random": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "rage",
+    "energy",
+    "energy",
+    "spirit",
+    "martial",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "rage",
+    "spirit",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "rage",
+    "energy",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "rage",
+    "martial",
+    "spirit",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": []
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    },
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "pool": [
+    "martial",
+    "rage",
+    "spirit",
+    "spirit",
+    "martial",
+    "martial",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "martial": 1,
+     "random": 2
+    },
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "pool": [
+    "energy",
+    "martial",
+    "spirit",
+    "martial",
+    "rage",
+    "martial"
+   ]
+  }
+ ],
+ "payments": [
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "rage",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "rage",
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "rage",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "energy": 2
+    },
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "energy": 1,
+     "martial": 2
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "energy",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "random": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy",
+    "martial",
+    "rage",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "energy": 1
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "martial": 1
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit",
+    "spirit",
+    "martial",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 1
+    },
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "energy",
+    "rage",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "martial": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2,
+     "martial": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "energy": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy",
+    "spirit",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 2,
+     "random": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "energy",
+    "martial",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "energy": 1
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    },
+    {
+     "rage": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "martial": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2,
+     "random": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 1,
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "energy",
+    "energy",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "rage": 1
+    },
+    {
+     "martial": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "martial",
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "energy": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 2
+    },
+    {
+     "random": 1
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "spirit",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 1
+    },
+    {
+     "rage": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "rage": 2
+    },
+    {
+     "rage": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "martial": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "energy",
+    "spirit",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "energy": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy",
+    "spirit",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy",
+    "energy",
+    "energy",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 2
+    },
+    {
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "random": 1
+    },
+    {
+     "martial": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit",
+    "spirit",
+    "rage",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    },
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    },
+    {
+     "energy": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 2
+    },
+    {
+     "random": 1
+    },
+    {
+     "rage": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "energy",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "energy",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "rage",
+    "rage",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "energy",
+    "spirit",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 2
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "martial",
+    "martial",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "energy",
+    "rage",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit",
+    "energy",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 2
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "energy",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "energy": 2,
+     "martial": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit",
+    "martial",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "spirit",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    },
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "energy",
+    "martial",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "energy",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "energy": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "rage",
+    "spirit",
+    "energy",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "martial",
+    "rage",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy",
+    "energy",
+    "energy",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "martial",
+    "rage",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 2
+    },
+    {
+     "rage": 1
+    },
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "spirit",
+    "martial",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "energy": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    },
+    {
+     "martial": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "spirit",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    },
+    {
+     "rage": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "martial",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "rage": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 1
+    },
+    {
+     "random": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit",
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "rage",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "random": 1
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "energy",
+    "rage",
+    "spirit",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "energy",
+    "energy",
+    "martial",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "martial",
+    "energy",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "rage",
+    "spirit",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "energy",
+    "spirit",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "spirit",
+    "energy",
+    "martial",
+    "martial",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "spirit",
+    "spirit",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "martial": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "rage",
+    "martial",
+    "spirit",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "energy",
+    "rage",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 1
+    },
+    {
+     "random": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "energy",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "energy",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 2
+    },
+    {
+     "energy": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "martial",
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 2
+    },
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "spirit",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 2,
+     "random": 2
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "martial": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "rage": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "random": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "rage",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "rage",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 1,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "rage",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "martial": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "energy": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "rage",
+    "spirit",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "martial",
+    "energy",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "energy",
+    "rage",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "random": 2
+    },
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "spirit",
+    "spirit",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "energy",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    },
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "spirit": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy",
+    "energy",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 1
+    },
+    {
+     "martial": 1,
+     "rage": 1
+    },
+    {
+     "energy": 2,
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "energy",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "energy",
+    "rage",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    },
+    {
+     "rage": 1
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2
+    },
+    {
+     "martial": 2,
+     "spirit": 1
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "rage",
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    },
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "martial": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "energy",
+    "spirit",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    },
+    {
+     "martial": 2
+    },
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "spirit",
+    "martial",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    },
+    {
+     "random": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "spirit": 1
+    },
+    {
+     "energy": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy",
+    "rage",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "energy",
+    "spirit",
+    "martial",
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit",
+    "martial",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    },
+    {
+     "random": 1
+    },
+    {
+     "martial": 2,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    },
+    {
+     "martial": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "rage": 1,
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1,
+     "random": 1
+    },
+    {
+     "random": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 2,
+     "spirit": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "energy",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "spirit": 2
+    },
+    {
+     "random": 1,
+     "spirit": 1
+    },
+    {
+     "random": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 1
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "rage",
+    "energy",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "rage",
+    "martial",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 1
+    },
+    {
+     "random": 2
+    },
+    {
+     "rage": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    }
+   ],
+   "expected": true,
+   "payment": [
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    },
+    {
+     "energy": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "rage": 1,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "energy",
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 1
+    },
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "energy",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    },
+    {
+     "energy": 1,
+     "martial": 1
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "rage": 1,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "martial",
+    "rage",
+    "rage",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    },
+    {
+     "spirit": 2
+    },
+    {
+     "martial": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "rage": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    },
+    {
+     "martial": 2,
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "spirit",
+    "spirit",
+    "energy",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial",
+    "rage",
+    "energy",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "rage": 1
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 1,
+     "spirit": 2
+    },
+    {
+     "spirit": 1
+    },
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit",
+    "martial",
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "spirit": 2
+    },
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "martial": 1
+    },
+    {
+     "martial": 2
+    },
+    {
+     "energy": 2,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "martial",
+    "martial",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "energy": 1
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "energy",
+    "spirit",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "martial": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "rage": 2,
+     "random": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "energy": 2,
+     "random": 1
+    },
+    {
+     "rage": 1,
+     "random": 2
+    },
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2
+    },
+    {
+     "energy": 2
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "random": 2,
+     "spirit": 1
+    },
+    {
+     "energy": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 2
+    },
+    {
+     "rage": 1
+    }
+   ],
+   "expected": false,
+   "payment": []
+  },
+  {
+   "costs": [
+    {
+     "random": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "martial"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "random": 1,
+     "spirit": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "rage",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1
+    },
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "rage",
+    "energy"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 2
+    },
+    {
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "martial",
+    "martial",
+    "martial",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "energy",
+    "spirit"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "spirit": 1
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 2,
+     "random": 2
+    },
+    {
+     "rage": 2,
+     "random": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit",
+    "rage"
+   ]
+  },
+  {
+   "costs": [
+    {
+     "martial": 1,
+     "random": 1
+    },
+    {
+     "martial": 1,
+     "random": 2
+    },
+    {
+     "martial": 2,
+     "rage": 2
+    }
+   ],
+   "expected": false,
+   "payment": [
+    "spirit"
+   ]
+  }
+ ],
+ "source": "backend/game_engine.py (can_afford, payment_matches_costs)"
+}

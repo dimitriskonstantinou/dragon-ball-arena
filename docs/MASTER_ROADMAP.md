@@ -190,8 +190,8 @@ one pull request each, in this order (measurements: `docs/measurements/2026-11-2
 | Step | What | Done when |
 |---|---|---|
 | 46 | Foundation: `web/` (React 19 + TypeScript 7 + Vite 8), typed socket layer, built in Docker + `tests.py` (`web` suite), served at `/next/` | ✅ done, confirmed live |
-| 47 | Login + lobby in the new interface (forms, team slots, skill preview, remember team) + `cancel-search` on the server | ✅ built: browser tests green; a match found there continues in the current battle screen until 48 |
-| 48 | Battle in the new interface, same features (+ final state on the end screen, back to lobby: FE-2) | a full match incl. reload and network drop |
+| 47 | Login + lobby in the new interface (forms, team slots, skill preview, remember team) + `cancel-search` on the server | ✅ done, confirmed live (16 checks; Lighthouse lobby 91 / 100 / 96) |
+| 48 | Battle in the new interface, same features (+ final state on the end screen, back to lobby: FE-2) | ✅ built: a full match, reload, network cut, surrender, untargetable enemies -- through the dev server and the production container |
 | 49 | Switch: `/` serves the new interface, `frontend/` deleted, browser tests ported | all tests on the new interface, live check |
 | 50 | Battle events from the server (2.7) + log + floating numbers | every opponent action visible |
 | 51 | Battle layout: icons + detail panel, valid targets, auto-pay, keyboard | <= 6 clicks per typical turn (11 today), fits 1366x768 |
