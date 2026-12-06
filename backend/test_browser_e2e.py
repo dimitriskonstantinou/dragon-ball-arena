@@ -704,37 +704,55 @@ def test_new_battle_targets_reload_drop_surrender(browser, url):
     if not nb_my_turn(a):
         nb_take_turn(b, attack=False)
         a.wait_for_function("document.querySelector('[data-testid=status-line]').textContent === 'Your turn'")
-    nb_take_turn(a, attack=False)                       # a passes; b makes its first character untargetable
-    b.wait_for_function("document.querySelector('[data-testid=status-line]').textContent === 'Your turn'")
-    b.locator('.my-team .fighter').first.locator('.skill-button').last.click()   # the universal Afterimage skill (self)
-    b.wait_for_selector('.my-team .fighter .queued')
-    nb_take_turn(b, attack=False)
-    a.wait_for_function("document.querySelector('[data-testid=status-line]').textContent === 'Your turn'")
-    check("the enemy now shows as invulnerable", 'Invulnerable' in a.locator('.enemy-team .fighter').first.inner_text())
-    check("going from the lobby to the battle kept each page's one game connection (nobody 'left' or 'reconnected')",
-          'RECONNECTED' not in a.locator('.log').inner_text() + b.locator('.log').inner_text())
-    aimed = False
-    for k in range(3):
-        fighter = a.locator('.my-team .fighter').nth(k)
-        n = 0
-        while n < fighter.locator('.skill-button:not([disabled])').count():
-            fighter.locator('.skill-button:not([disabled])').nth(n).click()
-            n += 1
-            # Either aiming starts at once, or (a skill without aiming) it shows as queued once the server answered.
-            a.wait_for_function(f"!!document.querySelector('button.target') || "
-                                f"!!document.querySelectorAll('.my-team .fighter')[{k}].querySelector('.queued')", timeout=5_000)
-            if a.locator('.enemy-team button.target').count():
-                aimed = True
-                break
-            a.keyboard.press('Escape')
-            if fighter.locator('.queued').count():          # a skill without aiming was queued at once: undo it
-                fighter.locator('.queued button').click()
-                fighter.locator('.skill-list').wait_for()
+    def wait_turn(page):
+        page.wait_for_function("document.querySelector('[data-testid=status-line]').textContent === 'Your turn'")
+
+    def try_to_aim():
+        """Clicks a's skills until one aims at the enemies; skills queued at once are undone. True if aiming."""
+        for k in range(3):
+            fighter = a.locator('.my-team .fighter').nth(k)
+            n = 0
+            while n < fighter.locator('.skill-button:not([disabled])').count():
+                fighter.locator('.skill-button:not([disabled])').nth(n).click()
+                n += 1
+                # Either aiming starts at once, or (a skill without aiming) it shows as queued once the server answered.
+                a.wait_for_function(f"!!document.querySelector('button.target') || "
+                                    f"!!document.querySelectorAll('.my-team .fighter')[{k}].querySelector('.queued')",
+                                    timeout=5_000)
+                if a.locator('.enemy-team button.target').count():
+                    return True
+                a.keyboard.press('Escape')
+                if fighter.locator('.queued').count():          # a skill without aiming was queued at once: undo it
+                    fighter.locator('.queued button').click()
+                    fighter.locator('.skill-list').wait_for()
+        return False
+
+    # The dice are random: with too few (or the wrong) Ki, a has nothing that aims at an enemy. So both first pass a few
+    # rounds to collect Ki, and if a still can't aim, it is tried again with b's next character's Afterimage.
+    for _ in range(2):
+        nb_take_turn(a, attack=False)
+        wait_turn(b)
+        nb_take_turn(b, attack=False)
+        wait_turn(a)
+    aimed, shielded = False, 0
+    for shielded in range(3):
+        nb_take_turn(a, attack=False)
+        wait_turn(b)
+        b.locator('.my-team .fighter').nth(shielded).locator('.skill-button').last.click()   # its Afterimage (self)
+        b.locator('.my-team .fighter').nth(shielded).locator('.queued').wait_for()
+        nb_take_turn(b, attack=False)
+        wait_turn(a)
+        if shielded == 0:
+            check("the enemy now shows as invulnerable", 'Invulnerable' in a.locator('.enemy-team .fighter').first.inner_text())
+            check("going from the lobby to the battle kept each page's one game connection (nobody 'left' or 'reconnected')",
+                  'RECONNECTED' not in a.locator('.log').inner_text() + b.locator('.log').inner_text())
+        aimed = try_to_aim()
         if aimed:
             break
-    check("aiming at the enemies: the invulnerable one can't be picked, the others can",
-          aimed and a.locator('.enemy-team .fighter').first.locator('.untargetable').count() == 1
-          and a.locator('.enemy-team button.target').count() >= 1)
+    enemies = a.locator('.enemy-team .fighter')
+    check(f"aiming at the enemies: the invulnerable one can't be picked, the others can (try {shielded + 1} of 3)",
+          aimed and enemies.nth(shielded).locator('.untargetable').count() == 1
+          and a.locator('.enemy-team button.target').count() >= 1, (aimed, shielded))
     a.keyboard.press('Escape')
     check("Esc cancels aiming", a.locator('button.target').count() == 0)
 
