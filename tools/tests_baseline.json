@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06 14:28",
-  "git": "ac76c43",
+  "updated": "2026-12-06 15:12",
+  "git": "63ec8f0",
   "suites": {
     "engine": {
       "pass": 229,
@@ -55,7 +55,7 @@
     "reflect ignores attacker's invulnerability/defense"
   ],
   "payload_bytes": 8636,
-  "turn_ms": 0.369,
+  "turn_ms": 0.338,
   "coverage": 92.0,
   "lint_issues": 3
 }

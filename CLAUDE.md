@@ -56,7 +56,7 @@ render.yaml   the free DEV site on Render (Blueprint: server + database; dev bra
 tools/     measure.py (detailed metrics snapshot) · probe_exploits.py (reproduces known bugs) ·
            tests_baseline.json (accepted numbers, committed) · test_tests_runner.py (unit tests of tests.py's gates) ·
            check_container.py (builds + proves the production image; `tests.py --container`) ·
-           check_web.py (installs, type-checks, builds + checks web/; the `web` suite; local Node >= 22.12 or Docker) ·
+           check_web.py (installs, type-checks, builds + checks web/; the `web` suite; local Node >= 24 or Docker node:24) ·
            optimize_images.py (makes new art web-ready: WebP, display size; needs Pillow) ·
            run_loadtest.py + loadtest.py (load test: bots vs the production image, 1 CPU / 1 GB; Docker)
 docs/      plans, audit, roadmap, step log, measurements/
