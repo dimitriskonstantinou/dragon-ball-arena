@@ -106,7 +106,7 @@ feature/xyz ──PR──▶ dev ──(auto-deploy)──▶ DEV site: test wi
 6. Optional: DEV banner in the UI when `ENV != production` so testers know which site they're on.
 
 ### Where we are now (2026-11-02)
-- `main` = PROD = **Initial commit only** (correct: nothing released yet).
+- `main` = PROD: nothing is deployed from it yet. *(2026-12-06: Step 49's pull request #16 was merged into `main` by mistake, so `main` holds Steps 1-49 -- all tested; no harm while PROD doesn't exist. The first release PR `dev → main` brings it up to date.)*
 - `dev` = all current work (Goku, Piccolo, Raditz, Tien, Yamcha + docs/tools). New work branches from `dev`.
 - **First release to `main`** = once Stage 0 (anti-cheat) is done and DEV has been played on.
 - DEV can go online **before** PROD: once Stages 1–3 exist, the DEV site can run even before all of Stage 0 is

@@ -2,6 +2,7 @@
 
 Built from [PROJECT_AUDIT.md](PROJECT_AUDIT.md) (2026-11-20). Finding IDs (ENG-1, BE-3, …) refer to the audit.
 Detailed sub-plans: UI → [UI_PLAN.md](UI_PLAN.md), deployment → [DEPLOY_PLAN.md](DEPLOY_PLAN.md).
+How the game works and every design decision: [GAME_RULES.md](GAME_RULES.md).
 Executed steps and their numbers: [PLAN.md](PLAN.md) (step log).
 
 **How work flows:** one task = one step = one branch (`feature/stepN-<name>`), measured before/after with
@@ -153,8 +154,8 @@ unmeasured), domain/HTTPS, Sentry + uptime, backups, restart warnings.
 
 ## Phase 9 — Accounts & progression
 
-Mission-based unlocks (schema exists, unused). **Needs design decisions:** auto-tracked vs manual missions; JSON vs
-normalized skills. Also: profile page, match history (needs DB-3 index), privacy page + account deletion (GDPR).
+Mission-based unlocks (schema exists, unused). **Decided (user, 2026-12-24):** missions are counted automatically and unlock
+the character by themselves, no claim button (GAME_RULES §9). Still open: JSON vs normalized skills. Also: profile page, match history (needs DB-3 index), privacy page + account deletion (GDPR).
 
 ## Phase 10 — Competitive systems
 
@@ -192,7 +193,7 @@ one pull request each, in this order (measurements: `docs/measurements/2026-11-2
 | 46 | Foundation: `web/` (React 19 + TypeScript 7 + Vite 8), typed socket layer, built in Docker + `tests.py` (`web` suite), served at `/next/` | ✅ done, confirmed live |
 | 47 | Login + lobby in the new interface (forms, team slots, skill preview, remember team) + `cancel-search` on the server | ✅ done, confirmed live (16 checks; Lighthouse lobby 91 / 100 / 96) |
 | 48 | Battle in the new interface, same features (+ final state on the end screen, back to lobby: FE-2) | ✅ done, confirmed live (a 31-turn match, 5 reloads, 3 connection losses, surrender) |
-| 49 | Switch: `/` serves the new interface, `frontend/` deleted, browser tests ported | ✅ built: every browser test on the new interface (5 functions, incl. time-out and disconnect forfeits); `/next/...` redirects |
+| 49 | Switch: `/` serves the new interface, `frontend/` deleted, browser tests ported | ✅ done, live 2026-12-24 (pull request #17; #16 went to `main` by mistake): `/` is the new interface, `/next/` redirects, old files gone, a 65-turn match, 5 reloads in 0.4-0.9 s, 4 connection drops (back in 1.1-1.6 s, every turn went through; a first run with a fixed 3 s wait counted 1/3 -- not reproduced), surrender, no browser errors |
 | 50 | Battle events from the server (2.7) + log + floating numbers | every opponent action visible |
 | 51 | Battle layout: icons + detail panel, valid targets, auto-pay, keyboard | <= 6 clicks per typical turn (11 today), fits 1366x768 |
 | 52 | Timeline (ENG-9): reorder queued skills; server validates the order | |
