@@ -11,7 +11,7 @@ Companion to [MASTER_ROADMAP.md](MASTER_ROADMAP.md) (Phase 8) and [UI_PLAN.md](U
 |---|---|---|---|
 | Python + Flask | ✔ | **Keep.** A turn-based game sends a few small messages per player per minute. CPU isn't the bottleneck; the number of open connections is, and that's an async-server question, not a language one. | Run it under a production server (Stage 3). |
 | Flask-SocketIO / Socket.IO | ✔ | **Keep.** Right tool for this: rooms, auto-reconnect, falls back to HTTP polling when websockets are blocked (some school and work networks). | Single process + gevent; message queue only when scaling out (Stage 10). |
-| Vanilla JS frontend | ✔ | **Keep.** No build step, small, fast. | UI_PLAN restructures it into modules. |
+| Vanilla JS frontend | ✔ | **Replaced** (Step 49) by React + TypeScript + Vite (`web/`), built inside the image. | No Node.js in the running image: only the build. |
 | SQLite | ✔ dev | **Not for production.** Most hosts wipe local disk on redeploy, and it's one writer at a time. | Managed **PostgreSQL** (Stage 2). |
 | `db.create_all()` | ✔ dev | **Not enough.** It never alters existing tables, so the first schema change after launch breaks prod. | **Flask-Migrate** (Alembic) migrations. |
 | `python app.py` dev server | ✔ dev | **Not for production.** | **gunicorn + gevent**, 1 worker. |

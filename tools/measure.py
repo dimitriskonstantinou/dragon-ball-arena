@@ -24,7 +24,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACKEND = os.path.join(ROOT, 'backend')
-FRONTEND = os.path.join(ROOT, 'frontend')
+WEB_SRC = os.path.join(ROOT, 'web', 'src')
 PHOTOS = os.path.join(BACKEND, 'photos')
 
 lines = []
@@ -122,7 +122,8 @@ def section_size():
     out('| File | Lines | Bytes |')
     out('|---|---|---|')
     files = sorted(glob.glob(os.path.join(BACKEND, '*.py')) +
-                   glob.glob(os.path.join(FRONTEND, '*.*')))
+                   [f for f in glob.glob(os.path.join(WEB_SRC, '**', '*.*'), recursive=True)
+                    if f.endswith(('.ts', '.tsx', '.css'))])
     total_l = total_b = 0
     for f in files:
         with open(f, encoding='utf-8') as fh:
@@ -132,19 +133,16 @@ def section_size():
         total_b += b
         out(f'| {os.path.relpath(f, ROOT)} | {n} | {b} |')
     out(f'| **total** | **{total_l}** | **{total_b}** |')
-    fe = sum(os.path.getsize(f) for f in glob.glob(os.path.join(FRONTEND, '*.*')))
-    vendor = sum(os.path.getsize(f) for f in glob.glob(os.path.join(FRONTEND, 'vendor', '*.js')))
-    out(f'\nFrontend first-load (html+css+js): {fe / 1024:.1f} KB own code'
-        f' + {vendor / 1024:.1f} KB vendored libraries = {(fe + vendor) / 1024:.1f} KB, all from our own server')
     dist = os.path.join(ROOT, 'web', 'dist')
     built = [f for f in glob.glob(os.path.join(dist, '**', '*'), recursive=True) if os.path.isfile(f)]
     if built:
         import gzip
         raw = sum(os.path.getsize(f) for f in built)
         packed = sum(len(gzip.compress(open(f, 'rb').read(), 9)) for f in built)
-        out(f'New interface (web/dist, /next/): {len(built)} files, {raw / 1024:.1f} KB, {packed / 1024:.1f} KB gzip\n')
+        out(f'\nInterface first load (web/dist, all from our own server): {len(built)} files, {raw / 1024:.1f} KB, '
+            f'{packed / 1024:.1f} KB gzip\n')
     else:
-        out('New interface (web/dist): not built (python tools/check_web.py)\n')
+        out('\nInterface (web/dist): not built (python tools/check_web.py)\n')
 
 
 def image_info(path):

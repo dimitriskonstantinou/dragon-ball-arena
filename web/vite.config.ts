@@ -1,10 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Served by Flask under /next/ while the old interface (frontend/) stays at /. `npm run dev` runs Vite on :5173 and
+// Served by Flask at / (Step 49; Steps 46-48: /next/). `npm run dev` runs Vite on :5173 and
 // forwards the API and the game connection to the Flask dev server (python app.py, :5000).
 export default defineConfig({
-  base: '/next/',
+  base: '/',
   plugins: [react()],
   build: {
     outDir: 'dist',

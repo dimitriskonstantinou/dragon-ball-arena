@@ -25,7 +25,6 @@ COPY backend/requirements.txt backend/requirements-server.txt backend/
 RUN pip install -r backend/requirements-server.txt
 
 COPY backend/ backend/
-COPY frontend/ frontend/
 COPY --from=web /web/dist/ web/dist/
 
 # Run as an unprivileged user; the code stays owned by root (read-only for the app).

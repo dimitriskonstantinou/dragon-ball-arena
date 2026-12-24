@@ -21,7 +21,7 @@ function Screens() {
 
 export function App() {
   return (
-    <BrowserRouter basename="/next">
+    <BrowserRouter>
       <SessionProvider>
         <Screens />
       </SessionProvider>
