@@ -57,6 +57,8 @@ each gets its own login) to play both sides yourself, or share the URL with
 someone on your network at `http://<your-LAN-IP>:5000` (printed in the
 server's startup log).
 
+The full rules (Ki, turns, statuses, winning) are in [docs/GAME_RULES.md](docs/GAME_RULES.md).
+
 Register or log in, then in each window: pick exactly 3 characters, click
 **Find match**. Once both windows have queued, they're paired automatically.
 Win/loss record and streak show top-right once logged in. There are no draws: everything resolves in

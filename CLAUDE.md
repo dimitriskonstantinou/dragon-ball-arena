@@ -11,13 +11,16 @@ interface (`web/`, built with Vite into `web/dist`, served by Flask at `/`).
 
 | Doc | Use it for |
 |---|---|
+| [docs/GAME_RULES.md](docs/GAME_RULES.md) | How the game works + every design decision with its date (the rules reference) |
 | [docs/PROJECT_AUDIT.md](docs/PROJECT_AUDIT.md) | Current findings (IDs like ENG-1, BE-3), architecture map, what not to change |
 | [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) | Phases, tasks, next task |
 | [docs/PLAN.md](docs/PLAN.md) | Step log: what each executed step changed + numbers |
 | [docs/UI_PLAN.md](docs/UI_PLAN.md) · [docs/DEPLOY_PLAN.md](docs/DEPLOY_PLAN.md) | UI detail · hosting/environments/deploy stages |
 | [README.md](README.md) | Player-facing setup + effect-type reference (partly outdated; roadmap 4.8) |
 
-Update the audit/roadmap/step log when a finding is fixed or a decision is made. Don't create new overlapping docs.
+Update the audit/roadmap/step log when a finding is fixed or a decision is made; a step that changes a game rule
+updates `docs/GAME_RULES.md` in the same pull request, and a design decision goes into its decision log. Don't create
+new overlapping docs.
 
 ## Folder structure
 
@@ -121,10 +124,13 @@ Ad-hoc audit tools (`pip-audit`, `radon`) go in a scratch folder, never into the
    the tests.py verdict, remaining problems, next task). Then **stop and wait**
    for the go-ahead. No unrequested extra changes. Make minor engineering decisions yourself; ask only for game-design
    preferences, architecture-level choices or irreversible actions.
-2. **One branch per step:** `feature/stepN-<name>` from **`dev`** (Steps 1-48 are merged; `dev` and `main` are
+2. **One branch per step:** `feature/stepN-<name>` from **`dev`** (Steps 1-49 are merged; `dev` and `main` are
    protected by a GitHub ruleset: changes only via a pull request with a green `tests` check -- nobody can push to
    them directly). Commit code + tests + docs + that step's `docs/measurements/*` together, push, add a row to
-   `docs/PLAN.md`, open the pull request to `dev`; the user merges it once CI is green.
+   `docs/PLAN.md`, open the pull request to `dev`; the user merges it once CI is green. **Always give the user a link
+   with the base filled in** (`.../compare/dev...<branch>?expand=1`): GitHub's own suggestion may default to `main`
+   (Step 49 was merged into `main` by mistake, pull request #16, and again into `dev`, #17). A merged branch is
+   deleted on GitHub: push it again if it's needed for another pull request.
 3. **Bugs:** reproduce → add a probe item or failing test → fix → verify → run everything. Ask whether the bug hints
    at a bigger design problem.
 4. **Measure honestly:** explain every metric that moved. If something can't be measured, say so. Passing tests
@@ -268,7 +274,9 @@ Host (`request.host_url`): behind a proxy it's the internal address, and clients
   uses the match's `rng_seed` + `rng_draws` (set by `seed_match()` in `app.start_match`, logged there). Same seed +
   same moves = same match. Both fields are in `PRIVATE_GAME_FIELDS` (never sent: the seed predicts every die).
   Hand-built test states without a seed fall back to the global `random`.
-- Known engine gaps (audit): ENG-5 reflect semantics (raw, extras not reflected) -- a game-design question.
+- ENG-5 reflect: **decided by the user 2026-12-24** (GAME_RULES §6: the whole skill bounces, onto a character the
+  reflecting player chooses, with the attacker's boosts, the receiver's defenses apply; when to choose is open).
+  Not built yet (no character has reflect): today's engine sends raw damage back to the attacker and cancels extras.
 
 ### Adding an effect type
 1. Branch in `apply_effect` (+ `tick_statuses` if timed). (ENG-6: a registry refactor is planned; then add a function.)

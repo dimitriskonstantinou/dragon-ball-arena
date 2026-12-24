@@ -109,8 +109,10 @@ No current character grants dodge/counter/reflect, so this is latent until one d
 *Where:* `resolve_target`. The attacker's Ki and cooldown are spent for nothing. Every "Afterimage/Block" text says "Untargetable".
 **Fix (decision):** either reject targeting invulnerable enemies (Naruto-Arena-like, needs a UI cue), or change the text to "immune". Recommended: untargetable, except skills that explicitly ignore invulnerability (Spirit Ball, affliction).
 
-**ENG-5 — LOW — Reflect/counter semantics are thin (by reading)**
+**ENG-5 — LOW — Reflect/counter semantics are thin (by reading)** — *decided by the user 2026-12-24, not built yet* (GAME_RULES §6: the whole skill bounces -- damage and extras -- onto a character the reflecting player chooses; the bounced damage includes the attacker's boosts; the receiver's own shield/invulnerability apply. Open: when the choice is made -- proposed: when casting the reflect skill. Build it with the first character that has reflect.)
 Reflect returns raw damage ignoring the attacker's invulnerability/defense/modifiers; "counter" only negates (no damage back). Unused by current content. **Fix:** define the rules when the first character uses them.
+
+**IP-1 — DECISION — Dragon Ball names and art.** The game uses the original character names and the user's art. *User, 2026-12-24: keep them for now*; to be decided again before a public PROD launch (DEPLOY_PLAN).
 
 **ENG-6 — IMPROVEMENT (MEDIUM for scale) — `apply_effect` is one 280-line branch chain (measured)**
 Cyclomatic complexity 131 (radon grade F); `game_engine.py` maintainability index 0/100; also `tick_statuses` D(27), `queue_move` D(23).

@@ -1,8 +1,8 @@
 # Dragon Ball Arena — UI / Frontend Plan
 
 Companion to [MASTER_ROADMAP.md](MASTER_ROADMAP.md) (Phases 5–7) and [PROJECT_AUDIT.md](PROJECT_AUDIT.md) §4.5 (FE-1…FE-7).
-Frontend today: one `index.html`, one 638-line `app.js`,
-one 129-line `style.css`, vanilla JS, no build step.
+Frontend before Step 46: one `index.html`, one 638-line `app.js`, one 129-line `style.css`, vanilla JS, no build step.
+**Since Step 49 the interface is `web/` (React + TypeScript + Vite), served at `/`; the old files are deleted.**
 
 **Decision (2026-11-20, supersedes "keep it vanilla"):** given the target scope (large roster, many screens, a
 polished game UI), the frontend phase migrates to **React + TypeScript + Vite + React Router**, styled with **custom
