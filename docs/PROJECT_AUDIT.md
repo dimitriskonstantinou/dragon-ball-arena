@@ -309,7 +309,7 @@ Root cause: two sources of truth (file + DB). **Fix:** reseed now; in production
 
 Full detail in [UI_PLAN.md](UI_PLAN.md). Re-verified on 2026-11-20:
 
-**FE-1 — HIGH (UX) — You can't see what the opponent did.** No battle events from the server; HP just changes.
+**FE-1 — HIGH (UX) — You can't see what the opponent did.** — ✅ FIXED (Step 50: the server records each turn's events -- who used what on whom, damage, shields, statuses, dodges, KOs, Ki -- and sends them to both players, hidden statuses filtered like `view_for`; the interface shows a battle log line per skill + floating numbers on the portraits) No battle events from the server; HP just changes.
 **FE-2 — MEDIUM — Game over is a dead end and hides the final hit (verified by reading)** — ✅ FIXED in the new interface (Step 48: final board + Back to lobby / Play again)
 `update-state` returns before redrawing when `game.winner` is set (app.js ~L167), so the board keeps the pre-finish HP. There's also no "back to lobby"; the player must reload.
 *Seen in the browser tests (2026-11-20):* after a lethal counter-trap, the loser's board still showed the dead character at 5 HP with an enabled skill button next to "YOU LOSE!".

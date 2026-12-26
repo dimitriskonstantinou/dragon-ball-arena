@@ -654,7 +654,8 @@ def apply_effect(effect, actor, targets, player, opponent, skill_classes, reacti
 
 # Server-only fields on a player entry: socket id and account id.
 PRIVATE_PLAYER_FIELDS = ('id', 'user_id', 'disconnected_at', 'page')
-PRIVATE_GAME_FIELDS = ('rng_seed', 'rng_draws')   # the seed would let a player predict every die
+PRIVATE_GAME_FIELDS = ('rng_seed', 'rng_draws',   # the seed would let a player predict every die
+                       'events', 'events_id')     # sent only with the update after a turn: events_for()
 
 
 def view_for(game_state, role):
@@ -695,6 +696,96 @@ def strip_skill_internals(character):
         for key in [k for k in skill if k == 'effects' or k.startswith('base_')]:
             del skill[key]
     return character
+
+
+# --- battle events (Step 50, FE-1) --------------------------------------------
+# What happened in the last resolved turn, for the players' battle log and the floating numbers. Recorded by
+# comparing each character before and after every move (and around the start-of-turn ticks), so no effect type
+# needs its own reporting: a new effect shows up as damage/heal/shield/status changes by itself.
+#   {'type': 'skill', side, char, skill: name, target: {side, char} | {side, team: True}}
+#   {'type': 'damage' | 'heal' | 'absorbed' | 'shield' | 'shield_faded', side, char, amount, tick?: True}
+#   {'type': 'status' | 'removed', side, char, status: type, turns?, value?}    {'type': 'defended', side, char, how}
+#   {'type': 'ko', side, char}    {'type': 'ki', side, amount}    {'type': 'turn', side}  (start-of-turn marker)
+# 'side' is 'p1'/'p2', 'char' the index in that team. game_state['events'] holds the list, 'events_id' counts turns;
+# both are private (view_for drops them) and reach the players through events_for().
+
+def _board(game_state):
+    """The parts of the board that events report on, cheap to copy."""
+    board = {}
+    for side in ('p1', 'p2'):
+        player = game_state['players'][side]
+        board[side] = len(player.get('resources', []))
+        for i, c in enumerate(player['team']):
+            board[(side, i)] = (c['health'], c.get('defense', 0),
+                                {(st['type'], st.get('cast_seq')): st for st in c.get('status', [])})
+    return board
+
+
+def _changes(before, game_state, tick=False):
+    """Events for everything that changed since `before` (_board). In a tick, statuses that ran out are normal and
+    not reported, a shield that shrinks has faded (nothing hit it), and HP changes carry tick: True."""
+    events = []
+    for side in ('p1', 'p2'):
+        player = game_state['players'][side]
+        for i, c in enumerate(player['team']):
+            hp0, shield0, statuses0 = before[(side, i)]
+            statuses = {(st['type'], st.get('cast_seq')): st for st in c.get('status', [])}
+            at = {'side': side, 'char': i}
+            if not tick:
+                for key, st in statuses0.items():
+                    if key not in statuses and st['type'] in REACTIVE_DEFENSES:
+                        events.append({'type': 'defended', **at, 'how': st['type']})
+            shield = c.get('defense', 0)
+            if shield < shield0:
+                events.append({'type': 'shield_faded' if tick else 'absorbed', **at, 'amount': shield0 - shield})
+            if c['health'] != hp0:
+                hp_event = {'type': 'damage' if c['health'] < hp0 else 'heal', **at, 'amount': abs(c['health'] - hp0)}
+                if tick:
+                    hp_event['tick'] = True
+                events.append(hp_event)
+            if shield > shield0:
+                events.append({'type': 'shield', **at, 'amount': shield - shield0})
+            if not tick:
+                for key, st in statuses.items():
+                    if key not in statuses0:
+                        e = {'type': 'status', **at, 'status': st['type'], 'turns': (st.get('duration', 0) + 1) // 2}
+                        if 'value' in st:
+                            e['value'] = st['value']     # the same number the status badge shows
+                        if st.get('invisible'):
+                            e['invisible'] = True
+                        events.append(e)
+                for key, st in statuses0.items():
+                    if key not in statuses and st['type'] not in REACTIVE_DEFENSES and st['type'] != 'protected':
+                        e = {'type': 'removed', **at, 'status': st['type']}
+                        if st.get('invisible'):
+                            e['invisible'] = True
+                        events.append(e)
+            if hp0 > 0 >= c['health']:
+                events.append({'type': 'ko', **at})
+        ki = len(player.get('resources', [])) - before[side]
+        if ki:
+            events.append({'type': 'ki', 'side': side, 'amount': ki})
+    return events
+
+
+def _skill_event(game_state, move, actor_side, actor_index, skill):
+    target_type = skill.get('target_type', 'enemy')
+    opponent_side = 'p2' if actor_side == 'p1' else 'p1'
+    if target_type == 'self':
+        target = {'side': actor_side, 'char': actor_index}
+    elif target_type in ('enemy_team', 'ally_team'):
+        target = {'side': opponent_side if target_type == 'enemy_team' else actor_side, 'team': True}
+    else:
+        target = {'side': move['targetPid'], 'char': move['targetIndex']}
+    return {'type': 'skill', 'side': actor_side, 'char': actor_index, 'skill': skill['name'], 'target': target}
+
+
+def events_for(game_state, role):
+    """The last turn's events as `role` may see them: like view_for, a hidden status on your own character (e.g. a
+    counter-trap placed on it) stays hidden. Returns {'id': n, 'list': [...]}; the id tells a new turn apart."""
+    shown = [{k: v for k, v in e.items() if k != 'invisible'} for e in game_state.get('events', [])
+             if not (e.get('invisible') and e.get('side') == role)]
+    return {'id': game_state.get('events_id', 0), 'list': shown}
 
 
 # --- turn lifecycle ----------------------------------------------------------
@@ -781,8 +872,15 @@ def start_turn(game_state, player_id):
     if 'turn_count' not in game_state: game_state['turn_count'] = 0
     game_state['turn_count'] += 1
 
-    # 2. Global Status Tick
+    # 2. Global Status Tick (reported as events when a turn was just resolved: start_turn of the next player)
+    events = game_state.get('events')
+    before = _board(game_state) if isinstance(events, list) else None
     tick_statuses(game_state)
+    if before is not None:
+        changes = _changes(before, game_state, tick=True)
+        if changes:
+            events.append({'type': 'turn', 'side': player_id})
+            events.extend(changes)
 
     # Ticks (DoT, delayed damage) can wipe a team before anyone acts -- the
     # match ends right here, otherwise it would continue with a dead team.
@@ -1020,10 +1118,14 @@ def _apply_turn(game_state, player_id, player, opponent, payment_list, resolved_
     player['timeouts'] = 0  # the player acted in time: their timeout streak resets
     for die in payment_list:
         player['resources'].remove(die)
+    events = game_state['events'] = []
+    game_state['events_id'] = game_state.get('events_id', 0) + 1
 
     for move, actor_char, skill in resolved_moves:
         if actor_char['health'] <= 0:
             continue
+        before = _board(game_state)
+        events.append(_skill_event(game_state, move, player_id, player['team'].index(actor_char), skill))
 
         skill_classes = skill.get('classes', [])
         target_type = skill.get('target_type', 'enemy')
@@ -1051,6 +1153,7 @@ def _apply_turn(game_state, player_id, player, opponent, payment_list, resolved_
             if any_team_wiped(game_state):
                 decided = True   # the match ends at this moment: nothing after it applies
                 break
+        events.extend(_changes(before, game_state))
 
         skill['currentCooldown'] = skill['cooldown'] + 1
         if decided:

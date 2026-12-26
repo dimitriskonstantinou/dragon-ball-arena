@@ -1592,6 +1592,75 @@ def test_interface_ki_cases_are_current():
           stored == ki_vectors.text())
 
 
+def test_battle_events_tell_what_happened():
+    """Step 50 (FE-1): resolving a turn records what happened, in order, and each player gets only what they may see."""
+    def kinds(game, role='p1'):
+        return [e['type'] for e in ge.events_for(game, role)['list']]
+
+    game = make_game()
+    run_skill_via_queue(game, {"id": "s", "name": "Knee Attack", "cost": {}, "target_type": "enemy", "cooldown": 0,
+                               "effects": [{"type": "damage", "value": 20}, {"type": "stun", "duration": 1}]})
+    events = ge.events_for(game, 'p2')
+    check("a skill gives: who used what on whom, then its results",
+          events['list'][:3] == [
+              {'type': 'skill', 'side': 'p1', 'char': 0, 'skill': 'Knee Attack', 'target': {'side': 'p2', 'char': 0}},
+              {'type': 'damage', 'side': 'p2', 'char': 0, 'amount': 20},
+              {'type': 'status', 'side': 'p2', 'char': 0, 'status': 'stun', 'turns': 1}], events['list'])
+    check("...both players get the same public events, with the same id", ge.events_for(game, 'p1') == events
+          and events['id'] >= 1, (ge.events_for(game, 'p1'), events))
+    check("...the events stay out of the normal view (sent only with the update after a turn)",
+          'events' not in ge.view_for(game, 'p1') and 'events_id' not in ge.view_for(game, 'p2'))
+
+    game = make_game()
+    game['players']['p2']['team'][0]['defense'] = 15
+    run_skill_via_queue(game, {"id": "s", "name": "s", "cost": {}, "target_type": "enemy", "cooldown": 0,
+                               "effects": [{"type": "damage", "value": 25}]})
+    check("a shield shows what it absorbed, then the HP lost", kinds(game)[1:3] == ['absorbed', 'damage']
+          and ge.events_for(game, 'p1')['list'][2]['amount'] == 10, ge.events_for(game, 'p1'))
+
+    game = make_game()
+    b = game['players']['p2']['team'][0]
+    ge.add_status(b, {'type': 'dodge', 'duration': 10, 'tag': 'buff'})
+    run_skill_via_queue(game, {"id": "s", "name": "s", "cost": {}, "target_type": "enemy", "cooldown": 0,
+                               "effects": [{"type": "damage", "value": 20}]})
+    check("a dodge shows as 'defended: dodge' (and no damage)", kinds(game)[1:] == ['defended']
+          and ge.events_for(game, 'p1')['list'][1]['how'] == 'dodge', ge.events_for(game, 'p1'))
+
+    game = make_game()
+    game['players']['p2']['team'][0]['health'] = 10
+    game['players']['p2']['team'].append(make_char('B2'))
+    run_skill_via_queue(game, {"id": "s", "name": "s", "cost": {}, "target_type": "enemy", "cooldown": 0,
+                               "effects": [{"type": "damage", "value": 30}]})
+    check("a knock-out follows the damage that caused it (the damage counts what was really lost: 10)",
+          kinds(game)[1:3] == ['damage', 'ko'] and ge.events_for(game, 'p1')['list'][1]['amount'] == 10,
+          ge.events_for(game, 'p1'))
+
+    game = make_game()
+    run_skill_via_queue(game, {"id": "s", "name": "Poison", "cost": {}, "target_type": "enemy", "cooldown": 0,
+                               "effects": [{"type": "dot", "value": 5, "duration": 2}]})
+    game['turn'] = 'p2'
+    ge.resolve_turn(game, [])                      # p2 passes; at the start of p1's turn the poison ticks
+    events = ge.events_for(game, 'p1')['list']
+    check("start-of-turn effects come after a 'turn' marker, marked as ticks",
+          {'type': 'turn', 'side': 'p1'} in events
+          and {'type': 'damage', 'side': 'p2', 'char': 0, 'amount': 5, 'tick': True} in events, events)
+
+    game = make_game()
+    run_skill_via_queue(game, {"id": "s", "name": "Trap", "cost": {}, "target_type": "enemy", "cooldown": 0,
+                               "effects": [{"type": "mark_for_counter", "value": 20, "duration": 2}]})
+    mine, theirs = kinds(game, 'p1'), kinds(game, 'p2')
+    check("a hidden status (a counter-trap) is shown to the one who set it, never to its target",
+          'status' in mine and 'status' not in theirs, (ge.events_for(game, 'p1'), ge.events_for(game, 'p2')))
+    check("...and the 'invisible' flag itself is never sent",
+          all('invisible' not in e for r in ('p1', 'p2') for e in ge.events_for(game, r)['list']))
+
+    game = make_game()
+    first = ge.events_for(game, 'p1')
+    run_skill_via_queue(game, {"id": "s", "name": "s", "cost": {}, "target_type": "enemy", "cooldown": 0, "effects": []})
+    check("a new turn gets a new id (the interface shows each turn's events once)",
+          ge.events_for(game, 'p1')['id'] == first['id'] + 1, (first, ge.events_for(game, 'p1')))
+
+
 TESTS = [v for k, v in list(globals().items()) if k.startswith('test_')]
 
 if __name__ == '__main__':

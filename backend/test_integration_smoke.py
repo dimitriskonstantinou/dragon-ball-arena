@@ -581,6 +581,14 @@ else:
     check("commit-turn resolves and broadcasts update-state", update is not None)
     check("the used skill went on cooldown (proof the engine actually processed it)",
           skill['currentCooldown'] > 0, skill['currentCooldown'])
+    # Step 50 (FE-1): the update after a turn tells both players what happened; other updates don't carry events.
+    p2_after = next((e['args'][0] for e in reversed(p2_client.get_received()) if e['name'] == 'update-state'), None)
+    told = [u and u.get('events', {}).get('list', [])[:1] for u in (update and update['args'][0], p2_after)]
+    check("the update after a turn carries its battle events to both players (who used what on whom)",
+          told[0] == told[1] == [{'type': 'skill', 'side': 'p1', 'char': game['players']['p1']['team'].index(actor),
+                                  'skill': skill['name'], 'target': {'side': 'p2', 'char': 0}}], told)
+    check("...while the updates of queueing a skill don't (the payload stays as it was)",
+          'events' not in p1_update and 'events' not in p2_update)
 
     # --- Regression test: skill ids are only unique within one character's
     # own kit (e.g. every character's universal defensive skill shares the

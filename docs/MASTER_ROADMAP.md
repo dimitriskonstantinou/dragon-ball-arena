@@ -86,7 +86,7 @@ no DB query for roster data on connect/find-match, all existing checks unchanged
 | ✅ 2.4 Surrender — *Step 18* | BE-4 | Done: any turn, behind a confirm dialog; loss/win recorded; both told |
 | ✅ 2.5 Turn timer + auto-pass (deadline sent in state) — *Step 16* | BE-1 | Done: 60 s (`TURN_SECONDS`), auto-pass, 3 timeouts in a row forfeit (rules confirmed by the user); countdown in the UI |
 | ✅ 2.6 Reconnect grace window (by `user_id`) — *Step 17* | BE-2 | Done: reload mid-match → same match, same role, current state (real browser); 30 s (`RECONNECT_SECONDS`) then forfeit |
-| 2.7 Structured battle events from the server (`actor, skill, targets, damage, statuses`) | FE-1 | Each resolved move produces an event in both clients' streams |
+| 2.7 Structured battle events from the server (`actor, skill, targets, damage, statuses`) | FE-1 | Each resolved move produces an event in both clients' streams -- ✅ Step 50 |
 | 2.8 Names instead of roles in messages | BE-7 | "Goku_fan wins" |
 
 **Risks:** background timer tasks in tests (use an injectable clock); reconnect touches identity. Do it after 2.1.
@@ -194,7 +194,7 @@ one pull request each, in this order (measurements: `docs/measurements/2026-11-2
 | 47 | Login + lobby in the new interface (forms, team slots, skill preview, remember team) + `cancel-search` on the server | ✅ done, confirmed live (16 checks; Lighthouse lobby 91 / 100 / 96) |
 | 48 | Battle in the new interface, same features (+ final state on the end screen, back to lobby: FE-2) | ✅ done, confirmed live (a 31-turn match, 5 reloads, 3 connection losses, surrender) |
 | 49 | Switch: `/` serves the new interface, `frontend/` deleted, browser tests ported | ✅ done, live 2026-12-24 (pull request #17; #16 went to `main` by mistake): `/` is the new interface, `/next/` redirects, old files gone, a 65-turn match, 5 reloads in 0.4-0.9 s, 4 connection drops (back in 1.1-1.6 s, every turn went through; a first run with a fixed 3 s wait counted 1/3 -- not reproduced), surrender, no browser errors |
-| 50 | Battle events from the server (2.7) + log + floating numbers | every opponent action visible |
+| 50 | Battle events from the server (2.7) + log + floating numbers | every opponent action visible -- ✅ built (Step 50; to be checked live after the merge) |
 | 51 | Battle layout: icons + detail panel, valid targets, auto-pay, keyboard | <= 6 clicks per typical turn (11 today), fits 1366x768 |
 | 52 | Timeline (ENG-9): reorder queued skills; server validates the order | |
 | 53 | Lobby polish, mobile, accessibility | Lighthouse accessibility >= 90 on every screen |
@@ -211,6 +211,6 @@ about 4 minutes BEFORE the tests on `dev` finish, and then once more after them.
 After each step: local + container tests, CI, then the live checks above on the deployed commit. Baseline update with Step 41.
 *(Step 37 done: load test -- one 1-CPU server is full at ~185-190 turns/s; planning figure ~2,000 concurrent players;
 30-minute soak without a leak. It found PERF-2 and BE-12 (both fixed). Steps 38-39: BE-12 and BE-13, dead connections in pairing and rejoining.)*
-Remaining Phase 2 items (2.7 battle events, 2.8 names in messages) are UX and fit with the frontend phase.
+Remaining Phase 2 items (2.7 battle events: done in Step 50; 2.8 names in messages) are UX and fit with the frontend phase.
 Small UI fixes found by the browser tests (FE-9 status labels) fit into Phase 5's UI-1.
 Phase 0's 0.2 (merge steps into `dev`) remains the user's; 0.1 is automated and 0.3 (reseed) is no longer needed.

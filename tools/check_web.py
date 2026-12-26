@@ -120,7 +120,7 @@ def main():
     check("npm audit: 0 known vulnerabilities", total == 0, found)
     check("TypeScript check + production build", build.returncode == 0, (build.stdout + build.stderr)[-800:])
     passed = re.search(r'pass (\d+)', unit.stdout)
-    check(f"the interface's own tests pass ({passed.group(1) if passed else '?'}: its Ki rules give the server's answers)",
+    check(f"the interface's own tests pass ({passed.group(1) if passed else '?'}: its Ki rules give the server's answers, battle events read right)",
           unit.returncode == 0 and passed and int(passed.group(1)) >= 4, (unit.stdout + unit.stderr)[-600:])
     if build.returncode:
         sys.exit(1)

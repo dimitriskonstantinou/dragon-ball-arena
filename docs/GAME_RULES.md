@@ -121,6 +121,11 @@ another skill, e.g. a transformation) · not enough Ki · its Ki type is locked 
 - The server decides everything: damage, Ki, cooldowns, targets, winners. The interface only shows and asks.
 - Each player sees only what they may see: not the opponent's queued skills, not hidden statuses, not the dice seed.
 - Dice are random per match but reproducible from the match's secret seed (for finding bugs), which is never sent.
+- **You see everything the opponent did** (Step 50): after every turn both players get the same list of what happened
+  -- who used which skill on whom, damage, shield hits, statuses gained or removed, dodges/counters, KOs, Ki lost,
+  damage over time at the start of a turn -- shown as a battle log and as numbers over the portraits. The one
+  exception follows the rule above: a hidden status (e.g. a counter-trap) placed on *your* character isn't in your
+  list; its owner sees it.
 
 ## 9. Characters and progression
 

@@ -122,6 +122,18 @@ button.danger-outline { background: none; border-color: var(--danger); color: va
 .log { list-style: none; margin: 0; padding: var(--space-2) var(--space-3); max-height: 140px; overflow-y: auto; background: var(--surface);
   border-radius: var(--radius); font-size: 0.85rem; display: grid; gap: 2px; }
 .log .error { color: var(--danger); }
+.log .battle { padding-left: var(--space-2); border-left: 3px solid var(--surface-raised); }
+.log .by-me { border-left-color: var(--ok); }
+.log .by-enemy { border-left-color: var(--danger); }
+/* battle events: numbers that rise over the portrait after a turn (Step 50) */
+.floats { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; }
+.float { grid-area: 1 / 1; font-size: 1.6rem; font-weight: 900; text-shadow: 0 2px 4px #000, 0 0 2px #000; opacity: 0;
+  animation: float-up 1.8s ease-out forwards; }
+.float.damage { color: #ff6b6b; } .float.heal { color: #7dff9a; } .float.info { color: var(--gold); font-size: 1.2rem; }
+@keyframes float-up { 0% { opacity: 0; transform: translateY(10px) scale(0.8); } 15% { opacity: 1; transform: translateY(0) scale(1.1); }
+  70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-28px) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .float { animation: float-still 2.5s linear forwards; }
+  @keyframes float-still { 0%, 80% { opacity: 1; } 100% { opacity: 0; } } }
 dialog { background: var(--surface); color: var(--text); border: 1px solid var(--surface-raised); border-radius: var(--radius);
   padding: var(--space-4); max-width: 420px; }
 dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
