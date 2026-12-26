@@ -25,6 +25,8 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
+# Battle-log text has signs like '−' that a Windows console can't print: never let the report itself crash.
+sys.stdout.reconfigure(errors='backslashreplace')
 BACKEND = os.path.dirname(os.path.abspath(__file__))
 MAX_TURNS = 80
 FAILURES = []
@@ -369,11 +371,19 @@ def test_full_match(browser, url):
     first = a if nb_my_turn(a) else b
     check("on the first turn the player can see why a skill is unavailable (not only on hover)",
           first.locator('.my-team .reason').count() > 0, first.locator('.my-team .reason').count())
-    turns = 0
+    turns, seen = 0, None
     while not (nb_over(a) and nb_over(b)) and turns < MAX_TURNS:
         active = a if nb_my_turn(a) else b
         nb_take_turn(active)
         turns += 1
+        watcher = b if active is a else a
+        if seen is None and watcher.locator('.float.damage').count():
+            seen = (watcher.locator('.log .battle.by-enemy').all_inner_texts(), watcher.locator('.float.damage').first.text_content())
+    # Step 50 (FE-1): the opponent sees what happened, in words and as a number over the portrait.
+    check("the opponent's log says who used what on whom and what it did (e.g. 'Enemy X used Y on your Z: your Z −20')",
+          seen is not None and any(t.startswith('Enemy ') and ' used ' in t and '−' in t for t in seen[0]), seen)
+    check("...and the damage floats over the hit portrait", seen is not None and seen[1].startswith('−'), seen)
+    print('    (opponent saw: ' + ' | '.join((seen or [[]])[0][:3]) + ')')
     check(f"a full match is played through the new interface ({turns} turns)", nb_over(a) and nb_over(b), (nb_status(a), nb_status(b)))
     winner, loser = (a, b) if 'Victory' in a.get_by_test_id('end-screen').inner_text() else (b, a)
     check("...one sees Victory, the other Defeat", 'Defeat' in loser.get_by_test_id('end-screen').inner_text())

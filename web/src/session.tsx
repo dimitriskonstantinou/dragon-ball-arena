@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useLocation, useNavigate } from 'react-router';
 import * as api from './net/api';
 import { createSocket, type GameSocket } from './net/socket';
+import { describeEvents, floatsFor, type Float } from './game/events';
 import type { Character, GameView, KiType, Role, User } from './types/game';
 
 export type SearchState = { kind: 'idle' } | { kind: 'searching'; since: number } | { kind: 'matched' };
@@ -11,8 +12,13 @@ export interface Match {
   role: Role;
   state: GameView | null;
   receivedAt: number;          // when `state` arrived (the countdown runs from turn_seconds_left at that moment)
-  log: { id: number; text: string; kind: 'event' | 'error' }[];
+  log: LogLine[];
+  eventsId: number;            // the last turn whose battle events are in the log (each turn is shown once)
+  floats: { id: number; list: Float[] } | null;   // what floats over the portraits after that turn
 }
+
+// 'event' = a server message (counter-trap, game over), 'battle' = a turn's battle events, 'error' = a refused action.
+export interface LogLine { id: number; text: string; kind: 'event' | 'error' | 'battle'; actor?: 'me' | 'enemy' | 'none' }
 
 interface Session {
   status: 'checking' | 'logged-out' | 'logged-in';
@@ -94,11 +100,24 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setSearch({ kind: 'idle' });
       setNotice(null);
       // A reconnect sends game-start again for the same match: keep its log.
-      setMatch((m) => (m && m.roomId === roomId ? { ...m, role } : { roomId, role, state: null, receivedAt: Date.now(), log: [] }));
+      setMatch((m) => (m && m.roomId === roomId ? { ...m, role }
+        : { roomId, role, state: null, receivedAt: Date.now(), log: [], eventsId: 0, floats: null }));
       navigateRef.current('/battle');
     });
     socket.on('update-state', (state) =>
-      setMatch((m) => (m && m.roomId === state.roomId ? { ...m, state, receivedAt: Date.now() } : m)),
+      setMatch((m) => {
+        if (!m || m.roomId !== state.roomId) return m;
+        const next = { ...m, state, receivedAt: Date.now() };
+        const events = state.events;
+        if (events && events.id !== m.eventsId) {   // a new turn (a repeat, e.g. after the opponent's reload, is skipped)
+          const lines: LogLine[] = describeEvents(state, m.role, events.list)
+            .map((e) => ({ id: nextLogId++, text: e.text, kind: 'battle', actor: e.actor }));
+          next.log = [...m.log, ...lines].slice(-MAX_LOG);
+          next.eventsId = events.id;
+          next.floats = { id: events.id, list: floatsFor(events.list) };
+        }
+        return next;
+      }),
     );
     socket.on('message', (text) => addLog(text, 'event'));
     socket.on('error-msg', (text) => {

@@ -231,7 +231,7 @@ relevant) · no new dependencies without reason · no unexplained TODOs · self-
 | `match-status` | text while searching |
 | `search-cancelled` | (none) -- the search is stopped |
 | `game-start` | `{roomId, role}` -- also sent on reconnect (a reloaded page lands back in its match) |
-| `update-state` | per-player view (`view_for`; `winner`: `p1`/`p2` once over -- never a draw) + `turn_seconds_left` (countdown; `null` once the match is over) + `players[r].connected` |
+| `update-state` | per-player view (`view_for`; `winner`: `p1`/`p2` once over -- never a draw) + `turn_seconds_left` (countdown; `null` once the match is over) + `players[r].connected` + `events` (Step 50; only after a turn, at the end and on rejoin: `{id, list}` = what the last turn did, `game_engine.events_for`; the client shows a new `id` once: battle log + floating numbers) |
 | `message` | game event text (counter fired, game over) |
 | `error-msg` | `GameError` text or generic server error |
 
@@ -285,6 +285,9 @@ Host (`request.host_url`): behind a proxy it's the internal address, and clients
    test (normal, blocked/invulnerable, edge cases). `test_content.py` fails if models and engine disagree.
 3. Visible status → `STATUS_META` in `web/src/game/status.ts`. If the client needs data from it, send a display field, not `effects`.
 4. Document in the README effect table.
+5. Battle events (Step 50) need nothing: `_apply_turn` compares the board before and after each move (`_board` /
+   `_changes`: HP, shields, statuses, KOs, Ki). Something the board doesn't hold yet (a new field) needs a line in
+   `_board`/`_changes`, a `BattleEvent` type in `web/src/types/game.ts` and its text in `web/src/game/events.ts`.
 
 ### Characters & abilities (`backend/content/`)
 - Data-driven only: no per-character code paths in the engine. New mechanic = new reusable effect type.

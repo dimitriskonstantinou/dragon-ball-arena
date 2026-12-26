@@ -69,7 +69,20 @@ export interface GameView {
   pending_moves: QueuedMove[];      // empty unless it's your turn
   players: Record<Role, PlayerView>;
   turn_seconds_left: number | null;
+  events?: { id: number; list: BattleEvent[] };   // only in the update after a turn (game_engine.events_for)
 }
+
+// What happened in the last resolved turn (game_engine._changes / _skill_event). `side` + `char` = the team + index.
+export interface Spot { side: Role; char: number }
+export type BattleEvent =
+  | (Spot & { type: 'skill'; skill: string; target: Spot | { side: Role; team: true } })
+  | (Spot & { type: 'damage' | 'heal' | 'absorbed' | 'shield' | 'shield_faded'; amount: number; tick?: true })
+  | (Spot & { type: 'status'; status: string; turns: number; value?: number })
+  | (Spot & { type: 'removed'; status: string })
+  | (Spot & { type: 'defended'; how: 'dodge' | 'counter' | 'reflect' })
+  | (Spot & { type: 'ko' })
+  | { type: 'ki'; side: Role; amount: number }
+  | { type: 'turn'; side: Role };
 
 export interface UserStats {
   total_wins: number;

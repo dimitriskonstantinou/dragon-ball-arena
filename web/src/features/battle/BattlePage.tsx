@@ -77,8 +77,11 @@ function Fighter(props: {
   fighter: Character; index: number; side: 'me' | 'enemy'; view: GameView; role: Role;
   selection: Selection | null; onSkill: (fighter: Character, skill: Skill) => void;
   onTarget: (side: 'me' | 'enemy', index: number) => void; onCancel: (charId: string) => void;
+  floats: Match['floats'];
 }) {
   const { fighter, index, side, view, role, selection } = props;
+  const spot = side === 'me' ? role : other(role);
+  const floats = props.floats?.list.filter((f) => f.side === spot && f.char === index) ?? [];
   const queued = side === 'me' ? view.pending_moves.find((m) => m.charId === fighter.id) : undefined;
   const wanted = selection && (selection.skill.target_type === 'enemy' ? 'enemy' : 'me');
   const targetable = !!selection && wanted === side && fighter.health > 0
@@ -88,6 +91,11 @@ function Fighter(props: {
     <article className={`fighter${fighter.health <= 0 ? ' down' : ''}`} data-side={side} aria-label={fighter.name}>
       <div className="portrait">
         <img src={fighter.image} alt="" />
+        {floats.length > 0 && (
+          <span className="floats" key={props.floats!.id} aria-hidden="true">
+            {floats.map((f, i) => <span key={i} className={`float ${f.kind}`} style={{ animationDelay: `${i * 0.25}s` }}>{f.text}</span>)}
+          </span>
+        )}
         {targetable && (
           <button type="button" className="target" onClick={() => props.onTarget(side, index)}>
             Target {fighter.name}
@@ -271,7 +279,7 @@ export function BattlePage() {
       <section className="team enemy-team" aria-label="Enemy team">
         {enemy.team.map((f, i) => (
           <Fighter key={f.id + i} fighter={f} index={i} side="enemy" view={view} role={role} selection={selection}
-                   onSkill={onSkill} onTarget={onTarget} onCancel={session.cancelSkill} />
+                   onSkill={onSkill} onTarget={onTarget} onCancel={session.cancelSkill} floats={match.floats} />
         ))}
       </section>
 
@@ -284,7 +292,7 @@ export function BattlePage() {
       <section className="team my-team" aria-label="Your team">
         {me.team.map((f, i) => (
           <Fighter key={f.id + i} fighter={f} index={i} side="me" view={view} role={role} selection={selection}
-                   onSkill={onSkill} onTarget={onTarget} onCancel={session.cancelSkill} />
+                   onSkill={onSkill} onTarget={onTarget} onCancel={session.cancelSkill} floats={match.floats} />
         ))}
       </section>
 
@@ -300,7 +308,7 @@ export function BattlePage() {
       </footer>
 
       <ol className="log" ref={logRef} aria-live="polite" aria-label="Battle log">
-        {match.log.map((l) => <li key={l.id} className={l.kind}>{l.text}</li>)}
+        {match.log.map((l) => <li key={l.id} className={`${l.kind}${l.actor ? ` by-${l.actor}` : ''}`}>{l.text}</li>)}
       </ol>
 
       {paying && <PaymentDialog view={view} role={role} onPay={session.commitTurn} onClose={() => setPaying(false)} />}

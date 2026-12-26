@@ -369,10 +369,12 @@ def persist_match_result(game, winner_role):
     db.session.commit()
 
 
-def broadcast_state(game):
+def broadcast_state(game, events=False):
     """Sends each player their own filtered view (game_engine.view_for) --
     never the raw state, which holds hidden info: the opponent's queued
-    moves, invisible traps, socket/account ids."""
+    moves, invisible traps, socket/account ids. With events=True the view also
+    carries the last turn's battle events (game_engine.events_for, filtered the
+    same way): after a turn, at the end, and to a page that comes back."""
     seconds_left = None
     if game.get('turn_deadline') is not None and not game.get('winner'):
         seconds_left = max(0, round(game['turn_deadline'] - now()))
@@ -382,6 +384,8 @@ def broadcast_state(game):
         view['turn_seconds_left'] = seconds_left
         for r in ('p1', 'p2'):
             view['players'][r]['connected'] = game['players'][r].get('disconnected_at') is None
+        if events and game.get('events_id'):
+            view['events'] = game_engine.events_for(game, role)
         socketio.emit('update-state', view, to=game['players'][role]['id'])
 
 
@@ -421,7 +425,7 @@ def check_turn_timers():
                 start_turn_clock(game)
                 socketio.emit('message', f"{timed_out.upper()} ran out of time -- turn passed "
                                          f"({strikes}/{game_engine.TIMEOUTS_TO_FORFEIT} in a row forfeits).", to=room_id)
-                broadcast_state(game)
+                broadcast_state(game, events=True)
 
 
 def check_disconnect_timers():
@@ -518,7 +522,7 @@ def end_game(room_id, winner, reason=None, cause='ko'):
                       room_id, winner, game['players']['p1'].get('user_id'),
                       game['players']['p2'].get('user_id'), game.get('started_at'))
 
-    broadcast_state(game)
+    broadcast_state(game, events=True)
     message = reason or f"GAME OVER! {winner.upper()} WINS!"
     socketio.emit('message', message, to=room_id)
     socketio.close_room(room_id)
@@ -817,7 +821,7 @@ def rejoin_match(user):
         else:
             match_log.info("Seat moved: room=%s role=%s user=%s from=%s to=%s why=same_page", room_id, role, user.id,
                            old_sid[:6], request.sid[:6])
-        broadcast_state(game)
+        broadcast_state(game, events=True)
         return None if was_gone else old_sid
 
 
@@ -1136,7 +1140,7 @@ def handle_commit(data):
                 end_game(room_id, game['winner'])
             else:
                 start_turn_clock(game)
-                broadcast_state(game)
+                broadcast_state(game, events=True)
     except Exception as e:
         report_error(e, 'commit-turn', data)
 
